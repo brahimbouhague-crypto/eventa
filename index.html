@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Eventa — Dakhla</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0d0d0d;--surf:#191919;--card:#1d1d1d;--b1:rgba(255,255,255,.07);--ink:#fff;--muted:#6e6e6e;--faint:#2e2e2e;--paper:#f2f0ed;--dark:#111;--acc:#FF6B35}
+html{height:100%;background:#080808;display:flex;justify-content:center;align-items:center;min-height:100vh}
+body{width:390px;height:844px;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif;position:relative;overflow:hidden;border-radius:44px;box-shadow:0 40px 120px rgba(0,0,0,.95),0 0 0 10px #1a1a1a,0 0 0 12px #282828;display:flex;flex-direction:column}
+*{scrollbar-width:none}::-webkit-scrollbar{display:none}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:120px;height:34px;background:#000;border-radius:0 0 20px 20px;z-index:999}
+.sb{height:44px;display:flex;align-items:flex-end;justify-content:space-between;padding:0 26px 8px;flex-shrink:0;z-index:10;position:relative}
+.sb-time{font-size:.9rem;font-weight:600;letter-spacing:-.3px}
+.sb-icons{display:flex;gap:5px;align-items:center;font-size:.68rem}
+.screens{flex:1;overflow:hidden;position:relative}
+.sc{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:none;flex-direction:column}
+.sc.on{display:flex;animation:fI .22s ease}
+@keyframes fI{from{opacity:0}to{opacity:1}}
+@keyframes sU{from{transform:translateY(100%)}to{transform:translateY(0)}}
+
+/* SPLASH */
+#sp{background:#000;justify-content:flex-end}
+.sp-bg{position:absolute;inset:0}.sp-bg img{width:100%;height:100%;object-fit:cover;filter:brightness(.45) saturate(1.4)}
+.sp-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(0,0,0,.94) 100%)}
+.sp-cnt{position:relative;z-index:2;padding:0 28px 58px;text-align:center}
+.sp-logo{font-family:'Cormorant Garamond',serif;font-size:3.8rem;font-weight:700;letter-spacing:-1px;display:flex;align-items:center;justify-content:center;gap:6px}
+.sp-dot{width:10px;height:10px;background:var(--acc);border-radius:50%;flex-shrink:0;margin-bottom:-2px}
+.sp-tag{font-size:.7rem;color:rgba(255,255,255,.5);letter-spacing:.2em;text-transform:uppercase;margin:8px 0 38px}
+.btn-a{width:100%;background:var(--acc);color:#fff;border:none;padding:16px;border-radius:16px;font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;margin-bottom:10px}
+.btn-b{width:100%;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18);padding:16px;border-radius:16px;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:500;cursor:pointer}
+
+/* AUTH */
+.au-img{height:230px;position:relative;overflow:hidden;flex-shrink:0}
+.au-img img{width:100%;height:100%;object-fit:cover;filter:brightness(.62) saturate(1.35)}
+.au-img::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 55%)}
+.au-back{position:absolute;top:50px;left:16px;z-index:5;width:36px;height:36px;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);border-radius:50%;border:none;color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.au-body{padding:6px 24px 30px;flex:1}
+.au-title{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;margin-bottom:3px}
+.au-sub{font-size:.75rem;color:var(--muted);margin-bottom:24px}
+.au-lbl{font-size:.65rem;font-weight:600;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px}
+.au-in{width:100%;background:var(--surf);border:1px solid var(--b1);border-radius:12px;padding:12px 15px;color:#fff;outline:none;font-family:'DM Sans',sans-serif;font-size:.88rem;margin-bottom:13px}
+.au-in:focus{border-color:var(--acc)}.au-in::placeholder{color:var(--faint)}
+.au-btn{width:100%;background:var(--acc);color:#fff;border:none;padding:14px;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:600;cursor:pointer;margin-top:2px}
+.au-div{display:flex;align-items:center;gap:12px;margin:16px 0}
+.au-div span{flex:1;height:1px;background:var(--b1)}.au-div p{font-size:.66rem;color:var(--muted)}
+.soc-row{display:flex;gap:9px}
+.soc-btn{flex:1;background:var(--surf);border:1px solid var(--b1);border-radius:11px;padding:11px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-size:.78rem;color:#fff;font-weight:500}
+.au-sw{text-align:center;margin-top:16px;font-size:.76rem;color:var(--muted)}
+.au-sw a{color:var(--acc);font-weight:600;cursor:pointer}
+
+/* CATEGORIES */
+.cp-hdr{padding:18px 20px 13px;flex-shrink:0}
+.cp-hdr h2{font-family:'Cormorant Garamond',serif;font-size:1.85rem;font-weight:700;margin-bottom:3px}
+.cp-hdr p{font-size:.73rem;color:var(--muted)}
+.cp-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 20px 13px}
+.cp-tile{border-radius:15px;overflow:hidden;position:relative;height:125px;cursor:pointer;border:2.5px solid transparent}
+.cp-tile.on{border-color:var(--acc)}
+.cp-tile img{width:100%;height:100%;object-fit:cover;filter:brightness(.58) saturate(1.3)}
+.cp-ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,transparent 55%)}
+.cp-chk{position:absolute;top:7px;right:7px;width:19px;height:19px;background:var(--acc);border-radius:50%;display:none;align-items:center;justify-content:center;font-size:.62rem;color:#fff;font-weight:700}
+.cp-tile.on .cp-chk{display:flex}
+.cp-cnt{position:absolute;bottom:0;left:0;right:0;padding:9px 11px}
+.cp-icon{font-size:1.2rem;margin-bottom:2px}.cp-name{font-size:.83rem;font-weight:600}
+.cp-count{font-size:.58rem;color:rgba(255,255,255,.5);margin-top:1px}
+.cp-go{margin:0 20px 26px;background:var(--acc);color:#fff;border:none;padding:14px;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.92rem;font-weight:600;cursor:pointer;flex-shrink:0}
+
+/* HOME */
+.hm-hdr{padding:13px 20px 11px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.hm-greet{font-size:.67rem;color:var(--muted);margin-bottom:2px}
+.hm-title{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;line-height:1.1}
+.hm-ava{width:41px;height:41px;border-radius:50%;overflow:hidden;border:2px solid var(--acc);flex-shrink:0}
+.hm-ava img{width:100%;height:100%;object-fit:cover}
+.srch{margin:0 20px 11px;background:var(--surf);border:1px solid var(--b1);border-radius:13px;padding:10px 15px;display:flex;align-items:center;gap:9px;flex-shrink:0}
+.srch input{background:transparent;border:none;outline:none;font-family:'DM Sans',sans-serif;font-size:.83rem;color:#fff;width:100%}
+.srch input::placeholder{color:var(--faint)}
+.cat-row{display:flex;gap:7px;padding:0 20px 11px;overflow-x:auto;flex-shrink:0}
+.chip{background:var(--surf);border:1px solid var(--b1);border-radius:20px;padding:6px 13px;font-size:.68rem;font-weight:500;white-space:nowrap;cursor:pointer;color:var(--muted);flex-shrink:0}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.sr{display:flex;justify-content:space-between;align-items:center;padding:0 20px 9px;flex-shrink:0}
+.sr-t{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:700}
+.sr-s{font-size:.67rem;color:var(--muted)}
+
+/* HERO CARDS */
+.hs{display:flex;gap:10px;padding:0 20px 15px;overflow-x:auto;flex-shrink:0;scroll-snap-type:x mandatory}
+.hc{min-width:268px;height:195px;border-radius:17px;overflow:hidden;position:relative;cursor:pointer;flex-shrink:0;scroll-snap-align:start}
+/* ── CRITICAL: img inside .hc fills it ── */
+.hc > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7) saturate(1.35);display:block}
+.hc-ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.88) 0%,transparent 52%)}
+.hc-cnt{position:absolute;bottom:0;left:0;right:0;padding:13px}
+.hc-tag{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,107,53,.9);color:#fff;display:inline-block;padding:2px 8px;border-radius:4px;margin-bottom:4px}
+.hc-name{font-family:'Cormorant Garamond',serif;font-size:1.18rem;font-weight:700;line-height:1.15;margin-bottom:5px}
+.hc-meta{display:flex;justify-content:space-between;align-items:center}
+.hc-date{font-size:.59rem;color:rgba(255,255,255,.58)}
+.hc-price{font-size:.7rem;font-weight:600;background:rgba(255,255,255,.14);color:#fff;padding:3px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.2)}
+
+/* 2-COL GRID */
+.og{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:0 20px 6px}
+.oc{background:var(--card);border:1px solid var(--b1);border-radius:15px;overflow:hidden;cursor:pointer}
+/* ── CRITICAL: oc-img is a box, img fills it ── */
+.oc-img{height:118px;position:relative;overflow:hidden}
+.oc-img > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.78) saturate(1.3);display:block}
+.oc-img-ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6) 0%,transparent 50%)}
+.oc-badge{position:absolute;top:7px;left:7px;background:var(--acc);color:#fff;font-size:.53rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
+.oc-body{padding:9px 10px 11px}
+.oc-cat{font-size:.54rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.oc-title{font-family:'Cormorant Garamond',serif;font-size:.92rem;font-weight:700;line-height:1.2;margin-bottom:2px}
+.oc-desc{font-size:.6rem;color:var(--muted);line-height:1.4;margin-bottom:6px}
+.oc-foot{display:flex;justify-content:space-between;align-items:center}
+.oc-price{font-size:.8rem;font-weight:700;color:var(--acc)}
+.oc-sv{font-size:.85rem;cursor:pointer}
+
+/* WIDE CARDS */
+.wc{background:var(--card);border:1px solid var(--b1);border-radius:15px;display:flex;overflow:hidden;cursor:pointer;margin-bottom:9px}
+/* ── CRITICAL: wc-img is a fixed-size box ── */
+.wc-img{width:96px;min-width:96px;height:96px;position:relative;overflow:hidden;flex-shrink:0}
+.wc-img > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8) saturate(1.2);display:block}
+.wc-body{flex:1;padding:10px 12px}
+.wc-cat{font-size:.54rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:2px}
+.wc-title{font-family:'Cormorant Garamond',serif;font-size:.94rem;font-weight:700;line-height:1.2;margin-bottom:2px}
+.wc-desc{font-size:.62rem;color:var(--muted);line-height:1.4;margin-bottom:5px}
+.wc-foot{display:flex;justify-content:space-between;align-items:center}
+.wc-price{font-size:.8rem;font-weight:700;color:var(--acc)}
+.wc-meta{font-size:.58rem;color:var(--muted)}.wc-meta.hot{color:var(--acc)}
+.wc-sv{padding:8px 8px 8px 0;font-size:.88rem;cursor:pointer;align-self:center;flex-shrink:0}
+
+/* DETAIL */
+#dt{background:var(--bg);position:relative}
+.dt-hero{height:265px;position:relative;overflow:hidden;flex-shrink:0}
+.dt-hero > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.74) saturate(1.35);display:block}
+.dt-hero::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 42%)}
+.dt-back{position:absolute;top:50px;left:16px;z-index:5;width:36px;height:36px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border-radius:50%;border:none;color:#fff;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dt-sv{position:absolute;top:50px;right:16px;z-index:5;width:36px;height:36px;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);border-radius:50%;border:none;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.dt-badge{position:absolute;bottom:76px;left:16px;z-index:5;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:var(--acc);color:#fff;padding:3px 10px;border-radius:4px}
+.dt-body{padding:0 20px 120px}
+.dt-title{font-family:'Cormorant Garamond',serif;font-size:1.82rem;font-weight:700;margin-bottom:3px;line-height:1.1}
+.dt-loc{font-size:.7rem;color:var(--muted);margin-bottom:5px}
+.dt-rr{display:flex;align-items:center;gap:7px;margin-bottom:13px}
+.dt-stars{color:#FFB800;font-size:.88rem}.dt-rn{font-size:.83rem;font-weight:600}.dt-rc{font-size:.68rem;color:var(--muted)}
+.dt-pills{display:flex;gap:7px;margin-bottom:15px;flex-wrap:wrap}
+.dp{background:var(--surf);border:1px solid var(--b1);border-radius:9px;padding:6px 10px;font-size:.62rem;color:var(--muted);display:flex;flex-direction:column;gap:1px}
+.dp strong{font-size:.76rem;color:#fff;font-weight:600}
+.dt-desc{font-size:.79rem;line-height:1.75;color:rgba(255,255,255,.66);margin-bottom:15px}
+
+/* Gallery */
+.sec-lbl{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:600;margin-bottom:9px}
+.g-scroll{display:flex;gap:7px;overflow-x:auto;margin:0 -20px;padding:0 20px 16px}
+/* ── CRITICAL: gallery thumb ── */
+.g-img{width:125px;height:92px;border-radius:11px;overflow:hidden;flex-shrink:0;position:relative}
+.g-img > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.85) saturate(1.2);display:block}
+
+/* OFFER CARDS in detail — KEY FIX */
+.do-list{margin-bottom:6px}
+.do-card{background:var(--surf);border:1px solid var(--b1);border-radius:13px;display:flex;overflow:hidden;cursor:pointer;margin-bottom:9px;min-height:88px}
+.do-card:hover{border-color:rgba(255,107,53,.5)}
+/* ── CRITICAL: do-thumb is a positioned box, img fills it absolutely ── */
+.do-thumb{width:96px;min-width:96px;height:88px;position:relative;overflow:hidden;flex-shrink:0;background:#222}
+.do-thumb > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(1.25);display:block}
+.do-info{flex:1;padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
+.do-name{font-size:.84rem;font-weight:600;margin-bottom:3px;line-height:1.3}
+.do-desc{font-size:.62rem;color:var(--muted);margin-bottom:6px;line-height:1.4}
+.do-price{font-size:.88rem;font-weight:700;color:var(--acc)}
+
+/* Reviews */
+.rv-write{width:100%;background:var(--surf);border:1px solid var(--b1);border-radius:13px;padding:11px;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;color:var(--muted);cursor:pointer;margin-bottom:12px;text-align:left}
+.rv-card{background:var(--surf);border:1px solid var(--b1);border-radius:13px;padding:12px;margin-bottom:9px}
+.rv-hdr{display:flex;align-items:center;gap:9px;margin-bottom:7px}
+.rv-av{width:31px;height:31px;border-radius:50%;overflow:hidden;flex-shrink:0;position:relative}
+.rv-av > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rv-name{font-size:.78rem;font-weight:600;flex:1}.rv-stars{color:#FFB800;font-size:.76rem}.rv-date{font-size:.58rem;color:var(--muted)}
+.rv-text{font-size:.75rem;line-height:1.6;color:rgba(255,255,255,.7)}
+.dt-bar{position:absolute;bottom:0;left:0;right:0;z-index:10;background:rgba(13,13,13,.97);backdrop-filter:blur(16px);border-top:1px solid var(--b1);padding:11px 20px 22px;display:flex;gap:11px;align-items:center}
+.db-p{flex:1}.db-fr{font-size:.57rem;color:var(--muted)}.db-amt{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700}
+.db-btn{background:var(--acc);color:#fff;border:none;padding:13px 25px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:.84rem;font-weight:600;cursor:pointer;white-space:nowrap}
+
+/* EXPLORE */
+.mp-wrap{height:240px;position:relative;overflow:hidden;flex-shrink:0}
+.mp-wrap > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.52) saturate(1.2);display:block}
+.mp-wrap::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 36%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,transparent 26%)}
+.mp-badge{position:absolute;top:54px;left:16px;z-index:3;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);border:1px solid rgba(255,107,53,.3);color:#fff;padding:6px 13px;border-radius:20px;font-size:.68rem;font-weight:500}
+.mp-pin{position:absolute;font-size:1.4rem;cursor:pointer;z-index:3;filter:drop-shadow(0 2px 8px rgba(255,107,53,.5))}
+.mp-lbl{position:absolute;bottom:105%;left:50%;transform:translateX(-50%);background:var(--acc);color:#fff;font-size:.5rem;font-weight:700;padding:2px 7px;border-radius:3px;white-space:nowrap;pointer-events:none}
+.ex-item{background:var(--card);border:1px solid var(--b1);border-radius:13px;display:flex;overflow:hidden;cursor:pointer;margin-bottom:8px}
+.ex-th{width:66px;height:66px;flex-shrink:0;overflow:hidden;position:relative}
+.ex-th > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(1.2);display:block}
+.ex-inf{flex:1;padding:9px 11px}.ex-nm{font-family:'Cormorant Garamond',serif;font-size:.91rem;font-weight:600}.ex-sb{font-size:.59rem;color:var(--muted);margin-top:2px}
+.ex-pr{font-size:.8rem;font-weight:700;padding-right:12px;align-self:center;flex-shrink:0;color:var(--acc)}
+
+/* TICKETS */
+.tk-wrap{padding:14px 20px 100px}
+.tk-wrap h2{font-family:'Cormorant Garamond',serif;font-size:1.75rem;font-weight:700;margin-bottom:3px}
+.tk-wrap p{font-size:.68rem;color:var(--muted);margin-bottom:13px}
+.ttabs{display:flex;border-bottom:1px solid var(--b1);margin-bottom:13px}
+.ttab{flex:1;text-align:center;padding:9px 4px;font-size:.67rem;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;cursor:pointer}
+.ttab.on{color:var(--acc);border-bottom-color:var(--acc)}
+.tk-card{background:var(--card);border:1px solid var(--b1);border-radius:17px;overflow:hidden;cursor:pointer;margin-bottom:11px}
+.tk-ci{height:122px;position:relative;overflow:hidden}
+.tk-ci > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.76) saturate(1.2);display:block}
+.tk-ci::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(29,29,29,.95) 0%,transparent 52%)}
+.tk-st{position:absolute;top:9px;right:9px;font-size:.57rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:20px}
+.s-up{background:rgba(100,220,100,.14);color:#7d7}.s-ok{background:rgba(255,107,53,.15);color:var(--acc)}.s-end{background:rgba(255,255,255,.05);color:var(--muted)}
+.tk-body{padding:11px 15px 13px}
+.tk-title{font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:700;margin-bottom:3px}
+.tk-meta{font-size:.61rem;color:var(--muted);margin-bottom:9px}
+.tk-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--b1);padding-top:9px}
+.tk-price{font-size:.88rem;font-weight:600;color:var(--acc)}.tk-qty{font-size:.6rem;color:var(--muted);margin-top:1px}
+.vt-btn{background:var(--acc);color:#fff;border:none;padding:5px 13px;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:.66rem;font-weight:600;cursor:pointer}
+
+/* PROFILE */
+.pr-wrap{padding-bottom:100px}
+.pr-cov{height:170px;position:relative;overflow:hidden}
+.pr-cov > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.5) saturate(1.2);display:block}
+.pr-cov::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 52%)}
+.pr-info{padding:0 20px;margin-top:-42px;position:relative;z-index:2;display:flex;align-items:flex-end;gap:13px;margin-bottom:13px}
+.pr-av{width:70px;height:70px;border-radius:50%;border:3px solid var(--acc);overflow:hidden;flex-shrink:0;position:relative}
+.pr-av > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pr-nm{font-family:'Cormorant Garamond',serif;font-size:1.38rem;font-weight:700;line-height:1}.pr-hd{font-size:.65rem;color:var(--muted);margin-top:2px}
+.pr-stats{display:flex;margin:0 20px 15px;background:var(--surf);border:1px solid var(--b1);border-radius:13px}
+.ps{flex:1;text-align:center;padding:11px 7px;border-right:1px solid var(--b1)}.ps:last-child{border-right:none}
+.ps-n{font-family:'Cormorant Garamond',serif;font-size:1.38rem;font-weight:700;color:var(--acc);line-height:1}.ps-l{font-size:.56rem;color:var(--muted);margin-top:2px}
+.pr-sec{padding:0 20px;margin-bottom:5px}.pr-sl{font-size:.59rem;font-weight:600;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+.pr-item{background:var(--card);border:1px solid var(--b1);border-radius:13px;padding:11px 14px;display:flex;align-items:center;gap:11px;margin-bottom:7px;cursor:pointer}
+.pr-ico{width:33px;height:33px;background:rgba(255,107,53,.12);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+.pr-lbl{font-size:.81rem;font-weight:500;flex:1}.pr-arr{color:var(--muted);font-size:.78rem}
+.pr-bdg{background:var(--acc);color:#fff;font-size:.57rem;font-weight:700;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+/* BOTTOM NAV */
+.bnav{height:80px;background:rgba(15,15,15,.97);backdrop-filter:blur(20px);border-top:1px solid var(--b1);display:flex;align-items:flex-start;padding:9px 7px 0;flex-shrink:0;z-index:50}
+.nb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;padding:5px 3px;border-radius:11px;color:var(--muted)}
+.nb.on{color:var(--acc)}.ni{font-size:1.22rem;position:relative}.nl{font-size:.58rem;font-weight:500}
+.ndot{position:absolute;top:-2px;right:-4px;width:7px;height:7px;background:var(--acc);border-radius:50%;border:2px solid var(--bg)}
+
+/* BOOKING MODAL */
+.mb{position:absolute;inset:0;z-index:200;background:rgba(0,0,0,.82);backdrop-filter:blur(10px);display:none;align-items:flex-end}
+.mb.on{display:flex}
+.bk-sheet{background:var(--paper);width:100%;border-radius:24px 24px 0 0;color:var(--dark);animation:sU .3s cubic-bezier(.4,0,.2,1);max-height:90%;overflow-y:auto}
+.bk-hdl{width:35px;height:4px;background:rgba(0,0,0,.16);border-radius:2px;margin:11px auto 0}
+.bk-img{height:160px;overflow:hidden;position:relative;flex-shrink:0}
+.bk-img > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.85) saturate(1.2);display:block}
+.bk-img::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(242,240,237,.92) 0%,transparent 50%)}
+.bk-inn{padding:12px 20px 10px}
+.bk-ey{font-size:.56rem;letter-spacing:.15em;text-transform:uppercase;color:#888;margin-bottom:2px}
+.bk-ttl{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--dark);margin-bottom:10px;line-height:1.1}
+
+/* ── BOOKING OFFER OPTION CARDS (with photo) ── */
+.to{background:#fff;border:1.5px solid rgba(0,0,0,.08);border-radius:13px;margin-bottom:8px;display:flex;overflow:hidden;cursor:pointer;min-height:80px}
+.to.on{border-color:var(--acc)}
+/* ── CRITICAL: to-ph is a fixed box, img fills it ── */
+.to-ph{width:80px;min-width:80px;height:80px;position:relative;overflow:hidden;flex-shrink:0;background:#ddd}
+.to-ph > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.to-info{flex:1;padding:9px 10px;display:flex;flex-direction:column;justify-content:center}
+.to-nm{font-size:.81rem;font-weight:600;color:var(--dark);line-height:1.3;margin-bottom:2px}
+.to.on .to-nm{color:var(--acc)}
+.to-ds{font-size:.61rem;color:#888;line-height:1.35}
+.to-pr{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-weight:700;color:var(--dark);padding-right:12px;align-self:center;flex-shrink:0;white-space:nowrap}
+.to.on .to-pr{color:var(--acc)}
+
+.qty-r{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px solid rgba(0,0,0,.07);border-bottom:1px solid rgba(0,0,0,.07);margin:8px 0}
+.qty-l{font-size:.72rem;font-weight:600}
+.qty-c{display:flex;align-items:center;gap:14px}
+.qty-b{width:29px;height:29px;background:rgba(0,0,0,.07);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.qty-b:active{background:var(--acc);color:#fff}
+.qty-v{font-family:'Cormorant Garamond',serif;font-size:1.42rem;font-weight:700;min-width:20px;text-align:center}
+.tot-r{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.tot-l{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#888}
+.tot-a{font-family:'Cormorant Garamond',serif;font-size:1.85rem;font-weight:700}
+.pay-l{font-size:.62rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#555;margin-bottom:8px}
+.pm-list{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.pm{background:#fff;border:1.5px solid rgba(0,0,0,.1);border-radius:11px;padding:10px 14px;display:flex;align-items:center;gap:11px;cursor:pointer}
+.pm.on{border-color:var(--acc);background:rgba(255,107,53,.04)}
+.pm-ic{width:37px;height:25px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.68rem;flex-shrink:0;font-weight:700}
+.pm-card{background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff}
+.pm-goog{background:#fff;border:1px solid #eee;font-size:1.1rem}
+.pm-wafa{background:linear-gradient(135deg,#006633,#004d26);color:#fff;font-size:.58rem;text-align:center;line-height:1.2;padding:2px}
+.pm-nm{flex:1;font-size:.81rem;font-weight:600;color:var(--dark)}.pm-sb{font-size:.62rem;color:#888}
+.pm-rd{width:16px;height:16px;border-radius:50%;border:1.5px solid rgba(0,0,0,.2);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.pm.on .pm-rd{background:var(--acc);border-color:var(--acc)}.pm.on .pm-rd::after{content:'';width:5px;height:5px;background:#fff;border-radius:50%;display:block}
+.cf{background:#eeebe7;border-radius:11px;padding:11px;margin-bottom:12px;display:none}.cf.sh{display:block}
+.ci{width:100%;background:#fff;border:1px solid rgba(0,0,0,.1);border-radius:8px;padding:9px 12px;font-family:'DM Sans',sans-serif;font-size:.82rem;color:var(--dark);outline:none;margin-bottom:6px}
+.ci:focus{border-color:var(--acc)}.ci::placeholder{color:#bbb}
+.ci-row{display:flex;gap:7px}.ci-row .ci{flex:1;margin-bottom:0}
+.cfm-btn{width:100%;background:var(--acc);color:#fff;border:none;padding:14px;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;margin-bottom:6px}
+
+/* TICKET */
+#tv{background:var(--bg)}
+.tv-wrap{padding:18px 20px 100px}
+.tv-ban{background:linear-gradient(135deg,#163a16,#2a5e2a);border-radius:17px;padding:17px;text-align:center;margin-bottom:16px}
+.tv-ck{font-size:2.3rem;margin-bottom:5px}.tv-bt{font-family:'Cormorant Garamond',serif;font-size:1.42rem;font-weight:700;margin-bottom:3px}.tv-bs{font-size:.68rem;color:rgba(255,255,255,.68)}
+.tv-card{background:#fff;border-radius:17px;overflow:hidden;margin-bottom:13px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.tv-cimg{height:130px;overflow:hidden;position:relative}
+.tv-cimg > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.84) saturate(1.2);display:block}
+.tv-cbody{padding:13px 17px}
+.tv-en{font-family:'Cormorant Garamond',serif;font-size:1.28rem;font-weight:700;color:var(--dark);margin-bottom:9px;line-height:1.2}
+.tv-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:13px}
+.tv-d{background:#f7f5f2;border-radius:8px;padding:7px 10px}.tv-dl{font-size:.54rem;color:#888;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}.tv-dv{font-size:.78rem;font-weight:600;color:var(--dark)}
+.tv-div{display:flex;align-items:center;margin:0 -17px}
+.tv-div::before{content:'';width:19px;height:19px;background:var(--bg);border-radius:50%;margin-left:-9px;flex-shrink:0}
+.tv-div::after{content:'';width:19px;height:19px;background:var(--bg);border-radius:50%;margin-right:-9px;margin-left:auto;flex-shrink:0}
+.tv-dash{flex:1;border-top:2px dashed #ddd;margin:0 5px}
+.bc-sec{padding:13px 17px 17px;text-align:center}
+.bc-lbl{font-size:.58rem;color:#888;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.bc-wrap{background:#fff;border-radius:9px;padding:11px;display:block;width:100%;margin-bottom:7px}
+.bc-svg{width:100%;height:52px}.bc-num{font-family:monospace;font-size:.7rem;color:#888;letter-spacing:.15em;margin-top:5px}
+.qr-g{display:grid;grid-template-columns:repeat(10,1fr);gap:1px;width:108px;height:108px;background:#fff;padding:7px;border-radius:8px;margin:9px auto 0}
+.qr-c{border-radius:1px}
+.tv-acts{display:flex;gap:7px;margin-top:13px}
+.tv-act{flex:1;background:var(--surf);border:1px solid var(--b1);border-radius:11px;padding:10px;font-family:'DM Sans',sans-serif;font-size:.73rem;font-weight:500;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px}
+.tv-back{width:100%;background:var(--acc);color:#fff;border:none;padding:13px;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer;margin-top:12px}
+
+/* REVIEW MODAL */
+.rv-sheet{background:var(--paper);width:100%;border-radius:24px 24px 0 0;color:var(--dark);animation:sU .3s cubic-bezier(.4,0,.2,1)}
+.rv-inn{padding:13px 20px 32px}
+.rv-ttl{font-family:'Cormorant Garamond',serif;font-size:1.52rem;font-weight:700;color:var(--dark);margin-bottom:3px}
+.rv-sub2{font-size:.68rem;color:#888;margin-bottom:13px}
+.star-row{display:flex;gap:7px;margin-bottom:13px;justify-content:center}
+.sb-star{font-size:2.1rem;cursor:pointer;filter:grayscale(1) opacity(.3)}.sb-star.on{filter:none}
+.rv-ta{width:100%;background:#eeebe7;border:1.5px solid rgba(0,0,0,.1);border-radius:11px;padding:11px;font-family:'DM Sans',sans-serif;font-size:.81rem;color:var(--dark);outline:none;resize:none;height:92px;margin-bottom:12px}
+.rv-ta::placeholder{color:#aaa}
+.rv-sub-btn{width:100%;background:var(--acc);color:#fff;border:none;padding:13px;border-radius:14px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="notch"></div>
+<div class="sb"><div class="sb-time" id="clk">9:41</div><div class="sb-icons">▲▲▲ WiFi 🔋</div></div>
+<div class="screens">
+
+<!-- SPLASH -->
+<div class="sc on" id="sp">
+  <div class="sp-bg"><img src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=700&q=80" alt=""></div>
+  <div class="sp-cnt">
+    <div class="sp-logo">eventa<div class="sp-dot"></div></div>
+    <div class="sp-tag">Dakhla · Morocco · 2026</div>
+    <button class="btn-a" onclick="go('lg')">Get Started</button>
+    <button class="btn-b" onclick="go('lg')">I already have an account</button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div class="sc" id="lg">
+  <div class="au-img"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80" alt=""><button class="au-back" onclick="go('sp')">←</button></div>
+  <div class="au-body">
+    <div class="au-title">Welcome back 👋</div><div class="au-sub">Sign in to your Eventa account</div>
+    <div class="au-lbl">Email</div><input class="au-in" type="email" placeholder="you@example.com">
+    <div class="au-lbl">Password</div><input class="au-in" type="password" placeholder="••••••••">
+    <button class="au-btn" onclick="go('cp')">Sign In</button>
+    <div class="au-div"><span></span><p>or continue with</p><span></span></div>
+    <div class="soc-row"><div class="soc-btn" onclick="go('cp')">🍎 Apple</div><div class="soc-btn" onclick="go('cp')">G Google</div></div>
+    <div class="au-sw">No account? <a onclick="go('su')">Sign up free</a></div>
+  </div>
+</div>
+
+<!-- SIGN UP -->
+<div class="sc" id="su">
+  <div class="au-img"><img src="https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?w=700&q=80" alt=""><button class="au-back" onclick="go('lg')">←</button></div>
+  <div class="au-body">
+    <div class="au-title">Create account</div><div class="au-sub">Join Eventa and discover Dakhla</div>
+    <div class="au-lbl">Full Name</div><input class="au-in" type="text" placeholder="Yassine Benali">
+    <div class="au-lbl">Email</div><input class="au-in" type="email" placeholder="you@example.com">
+    <div class="au-lbl">Password</div><input class="au-in" type="password" placeholder="••••••••">
+    <button class="au-btn" onclick="go('cp')">Create Account</button>
+    <div class="au-div"><span></span><p>or sign up with</p><span></span></div>
+    <div class="soc-row"><div class="soc-btn" onclick="go('cp')">🍎 Apple</div><div class="soc-btn" onclick="go('cp')">G Google</div></div>
+    <div class="au-sw">Have an account? <a onclick="go('lg')">Sign in</a></div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="sc" id="cp">
+  <div class="cp-hdr"><h2>What are you into?</h2><p>Select your interests · personalise your feed</p></div>
+  <div class="cp-grid">
+    <div class="cp-tile on" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">🎉</div><div class="cp-name">Night Clubs</div><div class="cp-count">14 venues</div></div></div>
+    <div class="cp-tile on" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">☕</div><div class="cp-name">Coffee Shops</div><div class="cp-count">22 venues</div></div></div>
+    <div class="cp-tile on" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">🍽️</div><div class="cp-name">Restaurants</div><div class="cp-count">38 venues</div></div></div>
+    <div class="cp-tile" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">🌙</div><div class="cp-name">Iftar Ramadan</div><div class="cp-count">18 offers</div></div></div>
+    <div class="cp-tile on" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">🪁</div><div class="cp-name">Kite & Surf</div><div class="cp-count">9 events</div></div></div>
+    <div class="cp-tile" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">🥂</div><div class="cp-name">Rooftop Bars</div><div class="cp-count">6 venues</div></div></div>
+    <div class="cp-tile" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">🧖</div><div class="cp-name">Spa & Hammam</div><div class="cp-count">11 venues</div></div></div>
+    <div class="cp-tile" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">🎶</div><div class="cp-name">Live Music</div><div class="cp-count">15 events</div></div></div>
+    <div class="cp-tile" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">🍢</div><div class="cp-name">Shisha Lounge</div><div class="cp-count">8 venues</div></div></div>
+    <div class="cp-tile" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">🐪</div><div class="cp-name">Desert Tours</div><div class="cp-count">5 tours</div></div></div>
+    <div class="cp-tile" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1505935428423-73d5e79d7d89?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">👨‍🍳</div><div class="cp-name">Cooking</div><div class="cp-count">7 classes</div></div></div>
+    <div class="cp-tile" onclick="this.classList.toggle('on')"><img src="https://images.unsplash.com/photo-1502223326835-8b30e17e9c3c?w=400&q=80" alt=""><div class="cp-ov"></div><div class="cp-chk">✓</div><div class="cp-cnt"><div class="cp-icon">🏃</div><div class="cp-name">Sports</div><div class="cp-count">20 events</div></div></div>
+  </div>
+  <button class="cp-go" onclick="go('hm')">Continue →</button>
+</div>
+
+<!-- HOME -->
+<div class="sc" id="hm">
+  <div class="hm-hdr"><div><div class="hm-greet">Good evening, Yassine 👋</div><div class="hm-title">Discover Dakhla</div></div><div class="hm-ava"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt=""></div></div>
+  <div class="srch"><span style="color:var(--muted)">🔍</span><input type="text" placeholder="Search events, venues, offers..." oninput="doSearch(this.value)"></div>
+  <div class="cat-row">
+    <div class="chip on" onclick="fC(this)">✦ All</div>
+    <div class="chip" onclick="fC(this)">🎉 Club</div>
+    <div class="chip" onclick="fC(this)">☕ Coffee</div>
+    <div class="chip" onclick="fC(this)">🍽️ Restaurant</div>
+    <div class="chip" onclick="fC(this)">🌙 Iftar</div>
+    <div class="chip" onclick="fC(this)">🥂 Rooftop</div>
+    <div class="chip" onclick="fC(this)">🪁 Kite</div>
+    <div class="chip" onclick="fC(this)">🧖 Spa</div>
+    <div class="chip" onclick="fC(this)">🍢 Shisha</div>
+    <div class="chip" onclick="fC(this)">🎶 Music</div>
+    <div class="chip" onclick="fC(this)">🐪 Tours</div>
+    <div class="chip" onclick="fC(this)">👨‍🍳 Cooking</div>
+  </div>
+  <div class="sr"><div class="sr-t">Tonight's Picks</div><div class="sr-s">See all →</div></div>
+  <div class="hs">
+    <div class="hc" data-cat="club" onclick="oD('club')"><img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=600&q=80" alt=""><div class="hc-ov"></div><div class="hc-cnt"><div class="hc-tag">🎉 Night Club</div><div class="hc-name">Dakhla Beach Club<br>Sunset Party</div><div class="hc-meta"><div class="hc-date">Tonight 22:00</div><div class="hc-price">150 MAD</div></div></div></div>
+    <div class="hc" data-cat="iftar" onclick="oD('iftar')"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt=""><div class="hc-ov"></div><div class="hc-cnt"><div class="hc-tag">🌙 Ramadan Special</div><div class="hc-name">Grand Iftar<br>Buffet Night</div><div class="hc-meta"><div class="hc-date">Daily at Maghrib</div><div class="hc-price">220 MAD</div></div></div></div>
+    <div class="hc" data-cat="rooftop" onclick="oD('rooftop')"><img src="https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?w=600&q=80" alt=""><div class="hc-ov"></div><div class="hc-cnt"><div class="hc-tag">🥂 Rooftop Bar</div><div class="hc-name">Sky Lounge<br>Friday Night</div><div class="hc-meta"><div class="hc-date">Fri 20:00</div><div class="hc-price">200 MAD</div></div></div></div>
+    <div class="hc" data-cat="spa" onclick="oD('spa')"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=600&q=80" alt=""><div class="hc-ov"></div><div class="hc-cnt"><div class="hc-tag">🧖 Spa</div><div class="hc-name">Royal Hammam<br>Full Package</div><div class="hc-meta"><div class="hc-date">Daily 09:00–20:00</div><div class="hc-price">280 MAD</div></div></div></div>
+    <div class="hc" data-cat="music" onclick="oD('music')"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80" alt=""><div class="hc-ov"></div><div class="hc-cnt"><div class="hc-tag">🎶 Live Music</div><div class="hc-name">Gnawa Heritage<br>Night Show</div><div class="hc-meta"><div class="hc-date">Fri 20:00</div><div class="hc-price" style="background:rgba(125,220,125,.2);border-color:rgba(125,220,125,.4)">Free</div></div></div></div>
+    <div class="hc" data-cat="kite" onclick="oD('kite')"><img src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=600&q=80" alt=""><div class="hc-ov"></div><div class="hc-cnt"><div class="hc-tag">🪁 Kite Festival</div><div class="hc-name">Dakhla Kite<br>Festival 2026</div><div class="hc-meta"><div class="hc-date">Mar 15–18</div><div class="hc-price">250 MAD</div></div></div></div>
+  </div>
+  <div class="sr"><div class="sr-t">Popular Offers</div><div class="sr-s">See all →</div></div>
+  <div class="og" style="margin-bottom:15px">
+    <div class="oc" data-cat="coffee" onclick="oD('coffee')"><div class="oc-img"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80" alt=""><div class="oc-img-ov"></div><div class="oc-badge">Open Now</div></div><div class="oc-body"><div class="oc-cat">☕ Coffee</div><div class="oc-title">Café Argan Breakfast</div><div class="oc-desc">Coffee + msemen + amlou + juice</div><div class="oc-foot"><div class="oc-price">45 MAD</div><div class="oc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div></div></div>
+    <div class="oc" data-cat="shisha" onclick="oD('shisha')"><div class="oc-img"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&q=80" alt=""><div class="oc-img-ov"></div><div class="oc-badge">Trending</div></div><div class="oc-body"><div class="oc-cat">🍢 Shisha</div><div class="oc-title">Shisha Night Pack</div><div class="oc-desc">Hookah + 2 drinks + mezze</div><div class="oc-foot"><div class="oc-price">180 MAD</div><div class="oc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div></div></div>
+    <div class="oc" data-cat="cooking" onclick="oD('cooking')"><div class="oc-img"><img src="https://images.unsplash.com/photo-1505935428423-73d5e79d7d89?w=400&q=80" alt=""><div class="oc-img-ov"></div><div class="oc-badge">Popular</div></div><div class="oc-body"><div class="oc-cat">👨‍🍳 Cooking</div><div class="oc-title">Tagine Class</div><div class="oc-desc">3h hands-on + eat your meal</div><div class="oc-foot"><div class="oc-price">350 MAD</div><div class="oc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">❤️</div></div></div></div>
+    <div class="oc" data-cat="tours" onclick="oD('tours')"><div class="oc-img"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=400&q=80" alt=""><div class="oc-img-ov"></div><div class="oc-badge">Must Try</div></div><div class="oc-body"><div class="oc-cat">🐪 Tours</div><div class="oc-title">Sunset Camel Ride</div><div class="oc-desc">2h lagoon + dunes + sunset</div><div class="oc-foot"><div class="oc-price">220 MAD</div><div class="oc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div></div></div>
+    <div class="oc" data-cat="spa" onclick="oD('spa')"><div class="oc-img"><img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&q=80" alt=""><div class="oc-img-ov"></div><div class="oc-badge">Relaxing</div></div><div class="oc-body"><div class="oc-cat">🧖 Spa</div><div class="oc-title">Couple Hammam</div><div class="oc-desc">Scrub + gommage + massage</div><div class="oc-foot"><div class="oc-price">480 MAD</div><div class="oc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div></div></div>
+    <div class="oc" data-cat="rooftop" onclick="oD('rooftop')"><div class="oc-img"><img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80" alt=""><div class="oc-img-ov"></div><div class="oc-badge">Best View</div></div><div class="oc-body"><div class="oc-cat">🥂 Rooftop</div><div class="oc-title">Happy Hour 2-for-1</div><div class="oc-desc">2 cocktails price of 1 · 18–20h</div><div class="oc-foot"><div class="oc-price">90 MAD</div><div class="oc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div></div></div>
+  </div>
+  <div class="sr"><div class="sr-t">All Offers</div><div class="sr-s">See all →</div></div>
+  <div style="padding:0 20px 100px">
+    <div class="wc" data-cat="restaurant" onclick="oD('restaurant')"><div class="wc-img"><img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=300&q=80" alt=""></div><div class="wc-body"><div class="wc-cat">🍽️ Restaurant</div><div class="wc-title">Riad Al Bahr — Seafood Dinner</div><div class="wc-desc">Fresh Atlantic catch · grilled or tagine</div><div class="wc-foot"><div class="wc-price">280 MAD</div><div class="wc-meta hot">🔥 8 tables left</div></div></div><div class="wc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">❤️</div></div>
+    <div class="wc" data-cat="club" onclick="oD('club')"><div class="wc-img"><img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=300&q=80" alt=""></div><div class="wc-body"><div class="wc-cat">🎉 Night Club</div><div class="wc-title">Club Blue — Ladies Night</div><div class="wc-desc">Free entry + 2 drinks · Wed & Sat</div><div class="wc-foot"><div class="wc-price" style="color:#7d7">Free</div><div class="wc-meta">18+ only</div></div></div><div class="wc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div>
+    <div class="wc" data-cat="iftar" onclick="oD('iftar')"><div class="wc-img"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=300&q=80" alt=""></div><div class="wc-body"><div class="wc-cat">🌙 Iftar Ramadan</div><div class="wc-title">Iftar El Baraka — Family Set</div><div class="wc-desc">Traditional Moroccan feast for 4</div><div class="wc-foot"><div class="wc-price">420 MAD</div><div class="wc-meta">Daily at Maghrib</div></div></div><div class="wc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div>
+    <div class="wc" data-cat="kite" onclick="oD('kite')"><div class="wc-img"><img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=300&q=80" alt=""></div><div class="wc-body"><div class="wc-cat">🪁 Kite & Surf</div><div class="wc-title">Kite Festival 2026 Pass</div><div class="wc-desc">4 days · competition + freeride</div><div class="wc-foot"><div class="wc-price">250 MAD</div><div class="wc-meta hot">🔥 42 spots left</div></div></div><div class="wc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div>
+    <div class="wc" data-cat="music" onclick="oD('music')"><div class="wc-img"><img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=300&q=80" alt=""></div><div class="wc-body"><div class="wc-cat">🎶 Live Music</div><div class="wc-title">Gnawa Heritage Night Show</div><div class="wc-desc">UNESCO traditional performance</div><div class="wc-foot"><div class="wc-price" style="color:#7d7">Free</div><div class="wc-meta">Fri 20:00</div></div></div><div class="wc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div>
+    <div class="wc" data-cat="tours" onclick="oD('tours')"><div class="wc-img"><img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=300&q=80" alt=""></div><div class="wc-body"><div class="wc-cat">🐪 Desert Tours</div><div class="wc-title">Full Day 4x4 Desert Safari</div><div class="wc-desc">Lagoon + dunes + oasis + BBQ</div><div class="wc-foot"><div class="wc-price">450 MAD</div><div class="wc-meta">Daily 08:00</div></div></div><div class="wc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div>
+    <div class="wc" data-cat="cooking" onclick="oD('cooking')"><div class="wc-img"><img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=300&q=80" alt=""></div><div class="wc-body"><div class="wc-cat">👨‍🍳 Cooking</div><div class="wc-title">Moroccan Brunch Class</div><div class="wc-desc">Pancakes + pastilla + harira + tea</div><div class="wc-foot"><div class="wc-price">300 MAD</div><div class="wc-meta">Sat & Sun 09:00</div></div></div><div class="wc-sv" onclick="event.stopPropagation();this.textContent=this.textContent=='🤍'?'❤️':'🤍'">🤍</div></div>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div class="sc" id="dt" style="position:relative">
+  <div class="dt-hero"><img id="dImg" src="" alt=""><button class="dt-back" onclick="gB()">←</button><button class="dt-sv" onclick="this.textContent=this.textContent==='🤍'?'❤️':'🤍'">🤍</button><div class="dt-badge" id="dBadge"></div></div>
+  <div class="dt-body">
+    <div class="dt-title" id="dTitle"></div><div class="dt-loc" id="dLoc"></div>
+    <div class="dt-rr"><div class="dt-stars">★★★★★</div><div class="dt-rn" id="dRN">4.8</div><div class="dt-rc" id="dRC">(124 reviews)</div></div>
+    <div class="dt-pills" id="dPills"></div>
+    <div class="dt-desc" id="dDesc"></div>
+    <div class="sec-lbl">Photos</div>
+    <div class="g-scroll" id="dGallery"></div>
+    <div class="sec-lbl">Choose an Offer</div>
+    <div class="do-list" id="dOffers"></div>
+    <div class="sec-lbl" style="margin-top:6px">Reviews</div>
+    <button class="rv-write" onclick="oRv()">✏️ Write a review...</button>
+    <div id="dReviews"></div>
+  </div>
+  <div class="dt-bar"><div class="db-p"><div class="db-fr">Starting from</div><div class="db-amt" id="dFrom"></div></div><button class="db-btn" onclick="openBooking(0)">Book Now</button></div>
+</div>
+
+<!-- TICKET VIEW -->
+<div class="sc" id="tv">
+  <div class="tv-wrap">
+    <div class="tv-ban"><div class="tv-ck">✅</div><div class="tv-bt">Booking Confirmed!</div><div class="tv-bs">Your e-ticket is ready</div></div>
+    <div class="tv-card">
+      <div class="tv-cimg"><img id="tvImg" src="" alt=""></div>
+      <div class="tv-cbody"><div class="tv-en" id="tvName"></div><div class="tv-grid" id="tvDets"></div><div class="tv-div"><div class="tv-dash"></div></div>
+        <div class="bc-sec"><div class="bc-lbl">Scan at entrance</div><div class="bc-wrap"><svg class="bc-svg" id="bcSvg" viewBox="0 0 200 52" xmlns="http://www.w3.org/2000/svg"></svg><div class="bc-num" id="bcNum"></div></div><div class="qr-g" id="qrG"></div></div>
+      </div>
+    </div>
+    <div class="tv-acts"><button class="tv-act" onclick="dlTicket()">📥 Download</button><button class="tv-act" onclick="shareTicket()">📤 Share</button><button class="tv-act" onclick="oRv()">⭐ Rate</button></div>
+    <button class="tv-back" onclick="go('hm')">Back to Home</button>
+  </div>
+</div>
+
+<!-- EXPLORE -->
+<div class="sc" id="ex">
+  <div style="padding:13px 20px 9px;flex-shrink:0"><div style="font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:700;margin-bottom:2px">Explore Map</div><div style="font-size:.68rem;color:var(--muted)">Find offers near you</div></div>
+  <div class="mp-wrap"><img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=700&q=80" alt=""><div class="mp-badge">📍 Dakhla · 14 venues</div>
+    <div class="mp-pin" style="top:40%;left:47%" onclick="oD('club')">🎉<span class="mp-lbl">Beach Club</span></div>
+    <div class="mp-pin" style="top:55%;left:33%" onclick="oD('restaurant')">🍽️<span class="mp-lbl">Riad Al Bahr</span></div>
+    <div class="mp-pin" style="top:29%;left:62%" onclick="oD('coffee')">☕<span class="mp-lbl">Café Argan</span></div>
+    <div class="mp-pin" style="top:64%;left:54%" onclick="oD('rooftop')">🥂<span class="mp-lbl">Sky Lounge</span></div>
+    <div class="mp-pin" style="top:46%;left:71%" onclick="oD('iftar')">🌙<span class="mp-lbl">Iftar Hall</span></div>
+    <div class="mp-pin" style="top:21%;left:44%" onclick="oD('spa')">🧖<span class="mp-lbl">Royal Hammam</span></div>
+    <div class="mp-pin" style="top:70%;left:37%" onclick="oD('kite')">🪁<span class="mp-lbl">Kite Lagoon</span></div>
+  </div>
+  <div style="padding:11px 20px 7px;flex-shrink:0"><div style="font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:700">Nearby</div></div>
+  <div style="padding:0 20px 100px">
+    <div class="ex-item" onclick="oD('club')"><div class="ex-th"><img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=150&q=80" alt=""></div><div class="ex-inf"><div class="ex-nm">Dakhla Beach Club</div><div class="ex-sb">Night Club · 0.6km · Open tonight</div></div><div class="ex-pr">150 MAD</div></div>
+    <div class="ex-item" onclick="oD('rooftop')"><div class="ex-th"><img src="https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?w=150&q=80" alt=""></div><div class="ex-inf"><div class="ex-nm">Sky Lounge Dakhla</div><div class="ex-sb">Rooftop Bar · 1.1km · Fri & Sat</div></div><div class="ex-pr">200 MAD</div></div>
+    <div class="ex-item" onclick="oD('restaurant')"><div class="ex-th"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=150&q=80" alt=""></div><div class="ex-inf"><div class="ex-nm">Riad Al Bahr</div><div class="ex-sb">Seafood · 0.9km</div></div><div class="ex-pr">280 MAD</div></div>
+    <div class="ex-item" onclick="oD('spa')"><div class="ex-th"><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=150&q=80" alt=""></div><div class="ex-inf"><div class="ex-nm">Royal Hammam & Spa</div><div class="ex-sb">Spa · 0.5km · Open daily</div></div><div class="ex-pr">280 MAD</div></div>
+    <div class="ex-item" onclick="oD('coffee')"><div class="ex-th"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=150&q=80" alt=""></div><div class="ex-inf"><div class="ex-nm">Café Argan</div><div class="ex-sb">Coffee · 0.4km · Open now</div></div><div class="ex-pr">35 MAD</div></div>
+    <div class="ex-item" onclick="oD('shisha')"><div class="ex-th"><img src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=150&q=80" alt=""></div><div class="ex-inf"><div class="ex-nm">Nargila Lounge</div><div class="ex-sb">Shisha · 0.8km · Open tonight</div></div><div class="ex-pr">180 MAD</div></div>
+    <div class="ex-item" onclick="oD('music')"><div class="ex-th"><img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=150&q=80" alt=""></div><div class="ex-inf"><div class="ex-nm">Gnawa Music Hall</div><div class="ex-sb">Live Music · 1.3km · Fri</div></div><div class="ex-pr" style="color:#7d7">Free</div></div>
+    <div class="ex-item" onclick="oD('tours')"><div class="ex-th"><img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=150&q=80" alt=""></div><div class="ex-inf"><div class="ex-nm">Sahara Desert Tours</div><div class="ex-sb">Desert · 4.2km · Daily</div></div><div class="ex-pr">220 MAD</div></div>
+  </div>
+</div>
+
+<!-- TICKETS -->
+<div class="sc" id="tk">
+  <div class="tk-wrap">
+    <h2>My Bookings</h2><p>4 bookings · 2 upcoming</p>
+    <div class="ttabs"><div class="ttab on" onclick="swT(this)">Upcoming (2)</div><div class="ttab" onclick="swT(this)">Past (2)</div><div class="ttab" onclick="swT(this)">Saved (7)</div></div>
+    <div class="tk-card" onclick="shT('club')"><div class="tk-ci"><img src="https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=600&q=80" alt=""><div class="tk-st s-up">Tonight</div></div><div class="tk-body"><div class="tk-title">Dakhla Beach Club — Sunset Party</div><div class="tk-meta">📅 Tonight 22:00 · 📍 Lagoon Side</div><div class="tk-foot"><div><div class="tk-price">300 MAD</div><div class="tk-qty">2 tickets</div></div><button class="vt-btn" onclick="event.stopPropagation();shT('club')">View Ticket</button></div></div></div>
+    <div class="tk-card" onclick="shT('iftar')"><div class="tk-ci"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt=""><div class="tk-st s-ok">Confirmed</div></div><div class="tk-body"><div class="tk-title">Grand Iftar Buffet Night</div><div class="tk-meta">📅 Tomorrow at Maghrib · 📍 Medina Hall</div><div class="tk-foot"><div><div class="tk-price">880 MAD</div><div class="tk-qty">4 tickets</div></div><button class="vt-btn" onclick="event.stopPropagation();shT('iftar')">View Ticket</button></div></div></div>
+    <div class="tk-card"><div class="tk-ci"><img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt=""><div class="tk-st s-end">Ended</div></div><div class="tk-body"><div class="tk-title">Riad Al Bahr — Seafood Dinner</div><div class="tk-meta">📅 Feb 14 · 📍 Corniche</div><div class="tk-foot"><div><div class="tk-price" style="color:var(--muted)">560 MAD</div><div class="tk-qty">2 covers</div></div><button class="vt-btn" style="opacity:.5" onclick="oRv()">Rate ⭐</button></div></div></div>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div class="sc" id="pr">
+  <div class="pr-wrap">
+    <div class="pr-cov"><img src="https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=600&q=80" alt=""></div>
+    <div class="pr-info"><div class="pr-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&q=80" alt=""></div><div><div class="pr-nm">Yassine B.</div><div class="pr-hd">@yassine_dakhla</div></div></div>
+    <div class="pr-stats"><div class="ps"><div class="ps-n">16</div><div class="ps-l">Attended</div></div><div class="ps"><div class="ps-n">7</div><div class="ps-l">Saved</div></div><div class="ps"><div class="ps-n">4</div><div class="ps-l">Booked</div></div><div class="ps"><div class="ps-n">4.8★</div><div class="ps-l">Rating</div></div></div>
+    <div class="pr-sec"><div class="pr-sl">Account</div>
+      <div class="pr-item" onclick="sS('tk',document.querySelectorAll('.nb')[2])"><div class="pr-ico">🎫</div><div class="pr-lbl">My Bookings</div><div class="pr-bdg">4</div><div class="pr-arr">›</div></div>
+      <div class="pr-item" onclick="goSaved()"><div class="pr-ico">❤️</div><div class="pr-lbl">Saved Offers</div><div class="pr-bdg">7</div><div class="pr-arr">›</div></div>
+      <div class="pr-item" onclick="oRv()"><div class="pr-ico">⭐</div><div class="pr-lbl">My Reviews</div><div class="pr-bdg">6</div><div class="pr-arr">›</div></div>
+      <div class="pr-item" onclick="go('cp')"><div class="pr-ico">🎯</div><div class="pr-lbl">My Interests</div><div class="pr-arr">›</div></div>
+    </div>
+    <div class="pr-sec"><div class="pr-sl">Organizer</div>
+      <div class="pr-item" onclick="oDash()"><div class="pr-ico">📊</div><div class="pr-lbl">Dashboard</div><div class="pr-arr">›</div></div>
+      <div class="pr-item" onclick="oCreate()"><div class="pr-ico">➕</div><div class="pr-lbl">Create Event / Offer</div><div class="pr-arr">›</div></div>
+    </div>
+    <div style="padding:12px 20px;text-align:center"><div style="font-size:.68rem;color:var(--muted);cursor:pointer" onclick="go('sp')">Sign Out</div></div>
+  </div>
+</div>
+
+</div><!-- /screens -->
+
+<nav class="bnav" id="bnav" style="display:none">
+  <div class="nb on" onclick="sS('hm',this)"><div class="ni">🏠</div><div class="nl">Home</div></div>
+  <div class="nb" onclick="sS('ex',this)"><div class="ni">🗺️</div><div class="nl">Explore</div></div>
+  <div class="nb" onclick="sS('tk',this)"><div class="ni">🎫</div><div class="nl">Bookings</div></div>
+  <div class="nb" onclick="sS('pr',this)"><div class="ni">👤</div><div class="nl">Profile</div></div>
+</nav>
+
+<!-- BOOKING MODAL -->
+<div class="mb" id="mbg" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="bk-sheet">
+    <div class="bk-hdl"></div>
+    <div class="bk-img"><img id="mImg" src="" alt=""></div>
+    <div class="bk-inn">
+      <div class="bk-ey" id="mEy"></div>
+      <div class="bk-ttl" id="mTtl"></div>
+      <div id="mOpts"></div>
+      <div class="qty-r"><div class="qty-l">Guests</div><div class="qty-c"><button class="qty-b" onclick="qC(-1)">−</button><div class="qty-v" id="qV">1</div><button class="qty-b" onclick="qC(1)">+</button></div></div>
+      <div class="tot-r"><div class="tot-l">Total</div><div class="tot-a" id="tA">—</div></div>
+      <div class="pay-l">Payment Method</div>
+      <div class="pm-list">
+        <div class="pm on" onclick="selPay(this,'card')"><div class="pm-ic pm-card">VISA</div><div><div class="pm-nm">Credit / Debit Card</div><div class="pm-sb">Visa · Mastercard · CMI</div></div><div class="pm-rd"></div></div>
+        <div class="pm" onclick="selPay(this,'google')"><div class="pm-ic pm-goog">G</div><div><div class="pm-nm">Google Pay</div><div class="pm-sb">Fast & secure</div></div><div class="pm-rd"></div></div>
+        <div class="pm" onclick="selPay(this,'wafa')"><div class="pm-ic pm-wafa">Wafa Cash</div><div><div class="pm-nm">Wafacash Pay</div><div class="pm-sb">Maroc Telecommerce</div></div><div class="pm-rd"></div></div>
+      </div>
+      <div class="cf sh" id="cForm">
+        <input class="ci" type="text" placeholder="Card number" oninput="let v=this.value.replace(/\D/g,'').substring(0,16);this.value=v.replace(/(.{4})/g,'$1 ').trim()" maxlength="19">
+        <div class="ci-row"><input class="ci" type="text" placeholder="MM / YY" maxlength="7"><input class="ci" type="text" placeholder="CVV" maxlength="3"></div>
+        <input class="ci" type="text" placeholder="Cardholder name" style="margin-top:6px;margin-bottom:0">
+      </div>
+      <button class="cfm-btn" onclick="confirmBook()">Confirm & Pay →</button>
+    </div>
+  </div>
+</div>
+
+<!-- REVIEW MODAL -->
+<div class="mb" id="rvbg" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="rv-sheet">
+    <div class="bk-hdl"></div>
+    <div class="rv-inn">
+      <div class="rv-ttl">Rate Your Experience</div>
+      <div class="rv-sub2" id="rvSub">Share what you thought</div>
+      <div class="star-row" id="starR"><span class="sb-star on" onclick="sStar(1)">⭐</span><span class="sb-star on" onclick="sStar(2)">⭐</span><span class="sb-star on" onclick="sStar(3)">⭐</span><span class="sb-star on" onclick="sStar(4)">⭐</span><span class="sb-star" onclick="sStar(5)">⭐</span></div>
+      <textarea class="rv-ta" id="rvTxt" placeholder="Tell others what you thought..."></textarea>
+      <button class="rv-sub-btn" onclick="subRv()">Submit Review ✓</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CLOCK ──
+function tick(){const n=new Date();document.getElementById('clk').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0')}
+tick();setInterval(tick,10000);
+
+// ── NAV ──
+const NO_NAV=['sp','lg','su','cp','dt','tv'];
+let prevScreen='hm';
+function go(id){
+  document.querySelectorAll('.sc').forEach(s=>s.classList.remove('on'));
+  const el=document.getElementById(id);
+  el.classList.add('on');
+  el.scrollTop=0;
+  document.getElementById('bnav').style.display=NO_NAV.includes(id)?'none':'flex';
+  if(['hm','ex','tk','pr'].includes(id)){
+    document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+    const idx={hm:0,ex:1,tk:2,pr:3}[id];
+    if(idx!==undefined)document.querySelectorAll('.nb')[idx].classList.add('on');
+    prevScreen=id;
+  }
+}
+function sS(id,el){go(id);}
+function gB(){go(prevScreen||'hm');}
+function fC(el){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  const label = el.textContent.trim();
+  const catMap = {'✦ All':'all','🎉 Club':'club','☕ Coffee':'coffee','🍽️ Restaurant':'restaurant',
+    '🌙 Iftar':'iftar','🥂 Rooftop':'rooftop','🪁 Kite':'kite','🧖 Spa':'spa',
+    '🍢 Shisha':'shisha','🎶 Music':'music','🐪 Tours':'tours','👨‍🍳 Cooking':'cooking'};
+  const key = catMap[label] || 'all';
+  // Filter hero cards
+  document.querySelectorAll('.hc').forEach(c=>{
+    const tag = c.querySelector('.hc-tag')?.textContent || '';
+    c.style.display = (key==='all'||c.dataset.cat===key) ? '' : 'none';
+  });
+  // Filter wide cards
+  document.querySelectorAll('.wc').forEach(c=>{
+    c.style.display = (key==='all'||c.dataset.cat===key) ? '' : 'none';
+  });
+  // Filter grid cards
+  document.querySelectorAll('.oc').forEach(c=>{
+    c.style.display = (key==='all'||c.dataset.cat===key) ? '' : 'none';
+  });
+}
+function swT(el){document.querySelectorAll('.ttab').forEach(t=>t.classList.remove('on'));el.classList.add('on');}
+
+// ── VENUE DATA ──
+const D = {
+  club: {
+    img:'https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=700&q=80',
+    badge:'🎉 Night Club', title:'Dakhla Beach Club', loc:'📍 Lagoon Side, Route de la Plage',
+    rn:'4.7', rc:'(89 reviews)', from:'100 MAD', date:'Tonight 22:00', venue:'Lagoon Side',
+    pills:[{l:'Opens',v:'22:00'},{l:'Age',v:'18+'},{l:'Dress',v:'Smart casual'},{l:'Music',v:'House & R&B'}],
+    desc:'One of Dakhla\'s most iconic nightlife spots right on the lagoon. Live DJs spin house and R&B every night. Themed nights include Ladies Night, Latin Night, and the famous Saturday Fire Show. VIP tables with bottle service available.',
+    gallery:[
+      'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=80',
+      'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80',
+      'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=400&q=80',
+      'https://images.unsplash.com/photo-1524661135-423995f22d0b?w=400&q=80'
+    ],
+    offers:[
+      {img:'https://images.unsplash.com/photo-1566737236500-c8ac43014a67?w=400&q=80', name:'Entry + Welcome Cocktail', desc:'General entry · 1 cocktail of your choice', price:'150 MAD'},
+      {img:'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=400&q=80', name:'Ladies Night — Wed & Sat', desc:'Free entry + 2 drinks for ladies · 18+', price:'Free'},
+      {img:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80', name:'Sunset Happy Hour 2-for-1', desc:'Any 2 cocktails for price of 1 · 18:00–20:00', price:'100 MAD'},
+      {img:'https://images.unsplash.com/photo-1524661135-423995f22d0b?w=400&q=80', name:'Pool Party Day Pass', desc:'Pool & beach access · sunbed + 1 cocktail · all day', price:'200 MAD'},
+      {img:'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=400&q=80', name:'Latin Night — Thursday', desc:'Salsa & bachata DJ · entry + 1 drink · 18+', price:'120 MAD'},
+      {img:'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?w=400&q=80', name:'Couple Entry Package', desc:'2 entries + 2 cocktails + skip-queue wristbands', price:'260 MAD'},
+      {img:'https://images.unsplash.com/photo-1528495612343-9ca9f755a961?w=400&q=80', name:'VIP Table for 4', desc:'Reserved table · 1 bottle spirits · 4 mixers · host', price:'1,200 MAD'},
+      {img:'https://images.unsplash.com/photo-1516450137517-162bfbeb8dba?w=400&q=80', name:'Fire Show Saturday View', desc:'Front-row table for fire show · 2 drinks per person', price:'350 MAD'},
+      {img:'https://images.unsplash.com/photo-1581974267070-35e71a0bbcfb?w=400&q=80', name:'Birthday VIP Megapack', desc:'Best table · cake · 2 bottles · 8 drinks · champagne', price:'2,500 MAD'},
+    ],
+    reviews:[
+      {nm:'Karim A.',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80',s:5,d:'2 days ago',t:'Amazing atmosphere and great DJ! The lagoon view at night is stunning.'},
+      {nm:'Sara M.',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&q=80',s:4,d:'1 week ago',t:'Great vibes, the VIP table was worth every dirham. Fire show on Saturday is a must!'}
+    ]
+  },
+  coffee: {
+    img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=80',
+    badge:'☕ Coffee Shop', title:'Café Argan — Dakhla', loc:'📍 Rue du Souk, Old Medina',
+    rn:'4.9', rc:'(142 reviews)', from:'35 MAD', date:'Daily 07:00–22:00', venue:'Old Medina',
+    pills:[{l:'Hours',v:'07:00–22:00'},{l:'Wifi',v:'Free'},{l:'Style',v:'Moroccan'},{l:'Rating',v:'4.9 ★'}],
+    desc:'Nestled in the heart of the old medina. Famous for its signature argan oil coffee, fresh msemen, and hearty harira. Cosy cushioned corners perfect for slow mornings or afternoon work sessions.',
+    gallery:[
+      'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80',
+      'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400&q=80',
+      'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80',
+      'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80'
+    ],
+    offers:[
+      {img:'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=80', name:'Argan Coffee Special', desc:'Signature argan-infused double espresso', price:'35 MAD'},
+      {img:'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400&q=80', name:'Morning Breakfast Set', desc:'Coffee + msemen + amlou + fresh orange juice', price:'45 MAD'},
+      {img:'https://images.unsplash.com/photo-1551030173-122aabc4489c?w=400&q=80', name:'Moroccan Mint Tea Ceremony', desc:'Full pot of tea + chebakia + sellou pastries', price:'55 MAD'},
+      {img:'https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?w=400&q=80', name:'Afternoon Harira + Dates', desc:'Bowl of harira + stuffed dates + chebakia', price:'65 MAD'},
+      {img:'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&q=80', name:'Work From Café — All Day', desc:'Unlimited refills + high-speed wifi + power', price:'90 MAD'},
+      {img:'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400&q=80', name:'Couple Brunch Platter', desc:'2 coffees + shared pastry basket + fruit plate', price:'120 MAD'},
+      {img:'https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=400&q=80', name:'Iced Argan Latte', desc:'Cold-brew + argan oil + oat milk · summer special', price:'40 MAD'},
+      {img:'https://images.unsplash.com/photo-1567006117297-2a78d59a7c74?w=400&q=80', name:'Msemen Cooking Workshop', desc:'Learn to make msemen with chef · take recipe card', price:'150 MAD'},
+      {img:'https://images.unsplash.com/photo-1500522144261-ea64433bbe27?w=400&q=80', name:'Full Afternoon Tea Set', desc:'Selection of teas + 4 pastries + savoury bites · for 2', price:'160 MAD'},
+    ],
+    reviews:[
+      {nm:'Nadia R.',img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&q=80',s:5,d:'3 days ago',t:'Best coffee in Dakhla! The argan coffee is unique and msemen is fresh every morning.'},
+      {nm:'Omar B.',img:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&q=80',s:5,d:'5 days ago',t:'My go-to spot for morning work sessions. Great wifi and unbeatable value.'}
+    ]
+  },
+  restaurant: {
+    img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80',
+    badge:'🍽️ Restaurant', title:'Riad Al Bahr — Seafood', loc:'📍 Corniche Dakhla, Front de Mer',
+    rn:'4.9', rc:'(207 reviews)', from:'150 MAD', date:'Open 12:00–23:00', venue:'Corniche',
+    pills:[{l:'Cuisine',v:'Moroccan'},{l:'Capacity',v:'60 covers'},{l:'Dress',v:'Smart'},{l:'Rating',v:'4.9 ★'}],
+    desc:'Dakhla\'s most celebrated seafood restaurant with panoramic Atlantic views. Fresh oysters, grilled sea bass, and lobster tagine prepared daily from the morning catch. Perfect for romantic dinners.',
+    gallery:[
+      'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80',
+      'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&q=80',
+      'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80',
+      'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&q=80'
+    ],
+    offers:[
+      {img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=400&q=80', name:'Express Lunch Formule', desc:'Starter + fresh catch main + mint tea · 12–15h', price:'150 MAD'},
+      {img:'https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=400&q=80', name:'Grilled Sea Bass', desc:'Whole sea bass · lemon butter · seasonal vegs', price:'220 MAD'},
+      {img:'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400&q=80', name:'Dakhla Oysters Tasting', desc:'12 fresh oysters · lemon + mignonette + champagne', price:'180 MAD'},
+      {img:'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80', name:'Lobster Tagine — Signature', desc:'Whole Atlantic lobster in chermoula tagine', price:'350 MAD'},
+      {img:'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&q=80', name:'Seafood Platter for 2', desc:'Market-fresh shellfish · grilled or tagine · sides', price:'480 MAD'},
+      {img:'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80', name:'Traditional Fish Chermoula', desc:'Whole fish in chermoula · couscous + salads', price:'190 MAD'},
+      {img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80', name:'Vegetarian Tagine', desc:'Seasonal vegetables + preserved lemon tagine', price:'120 MAD'},
+      {img:'https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=400&q=80', name:'Romantic 4-Course Dinner', desc:'Amuse-bouche + starter + main + dessert · sea view', price:'750 MAD'},
+      {img:'https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=400&q=80', name:'Private Dining (8 guests)', desc:'Reserved section · custom menu · dedicated waiter', price:'On request'},
+    ],
+    reviews:[
+      {nm:'Hassan K.',img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60&q=80',s:5,d:'Yesterday',t:'The seafood platter is incredible. The ocean view from our table was magical.'},
+      {nm:'Leila Z.',img:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=60&q=80',s:5,d:'4 days ago',t:'Best restaurant in Dakhla. The lobster tagine is worth every dirham.'}
+    ]
+  },
+  iftar: {
+    img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&q=80',
+    badge:'🌙 Iftar Ramadan', title:'Grand Iftar — Medina Hall', loc:'📍 Avenue Hassan II, Dakhla',
+    rn:'4.8', rc:'(93 reviews)', from:'80 MAD', date:'Daily at Maghrib', venue:'Medina Hall',
+    pills:[{l:'Time',v:'Maghrib'},{l:'Month',v:'Ramadan'},{l:'Seats',v:'200+'},{l:'Style',v:'Traditional'}],
+    desc:'An unforgettable Ramadan Iftar in grand Moroccan style. Harira, chebakia, dates, sellou, pastilla, and slow-cooked lamb. Live Quran recitation sets the spiritual atmosphere.',
+    gallery:[
+      'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80',
+      'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80',
+      'https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&q=80',
+      'https://images.unsplash.com/photo-1567156935597-1f97ca2e0174?w=400&q=80'
+    ],
+    offers:[
+      {img:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=400&q=80', name:'Individual Iftar Set', desc:'Harira + dates + chebakia + main + tea · 1 person', price:'120 MAD'},
+      {img:'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&q=80', name:'Harira + Dates Starter', desc:'Bowl of harira + dates + chebakia · quick Iftar', price:'45 MAD'},
+      {img:'https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400&q=80', name:'Grand Buffet — All You Can Eat', desc:'Unlimited buffet · starters + mains + sweets', price:'220 MAD'},
+      {img:'https://images.unsplash.com/photo-1574484284002-952d92456975?w=400&q=80', name:'Family Set (4 persons)', desc:'Shared feast · large portions · 2 mains + sweets', price:'420 MAD'},
+      {img:'https://images.unsplash.com/photo-1567156935597-1f97ca2e0174?w=400&q=80', name:'Suhoor Night Set', desc:'Pre-Fajr meal · msemen + eggs + khlii + tea', price:'80 MAD'},
+      {img:'https://images.unsplash.com/photo-1605210055810-bdd1c4d1f343?w=400&q=80', name:'Lamb Mechoui Special', desc:'Slow-roasted whole lamb · traditional centrepiece', price:'350 MAD'},
+      {img:'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80', name:'Sellou & Sweets Tray', desc:'Authentic Moroccan Ramadan sweets platter · for 4', price:'95 MAD'},
+      {img:'https://images.unsplash.com/photo-1537047902294-62a40c20a6ae?w=400&q=80', name:'VIP Private Room (6 pax)', desc:'Private table · dedicated service · premium menu', price:'1,400 MAD'},
+      {img:'https://images.unsplash.com/photo-1564669734379-f3709c68fdb1?w=400&q=80', name:'Full Ramadan Month Pass', desc:'Daily Iftar + Suhoor for 1 · all 30 nights', price:'2,800 MAD'},
+    ],
+    reviews:[
+      {nm:'Fatima A.',img:'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?w=60&q=80',s:5,d:'1 day ago',t:'A truly authentic Ramadan experience. The harira brought back childhood memories.'},
+      {nm:'Youssef M.',img:'https://images.unsplash.com/photo-1463453091185-61582044d556?w=60&q=80',s:5,d:'3 days ago',t:'Brought my whole family and it was perfect. The family set is great value.'}
+    ]
+  },
+  rooftop: {
+    img:'https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?w=700&q=80',
+    badge:'🥂 Rooftop Bar', title:'Sky Lounge Dakhla', loc:'📍 Hotel Atlantic Roof, City Centre',
+    rn:'4.6', rc:'(68 reviews)', from:'90 MAD', date:'Daily 18:00–02:00', venue:'Hotel Atlantic Roof',
+    pills:[{l:'Opens',v:'18:00'},{l:'View',v:'Ocean 360°'},{l:'DJ',v:'Fri & Sat'},{l:'Dress',v:'Smart casual'}],
+    desc:'Five floors above Dakhla\'s skyline with the most dramatic ocean view in the city. Creative cocktails and mezze as the sun sets over the Atlantic. Friday and Saturday nights feature resident DJs.',
+    gallery:[
+      'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80',
+      'https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400&q=80',
+      'https://images.unsplash.com/photo-1527761939622-933c972a8a52?w=400&q=80',
+      'https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=400&q=80'
+    ],
+    offers:[
+      {img:'https://images.unsplash.com/photo-1575037614876-c38a4d44f5b8?w=400&q=80', name:'Sunset Happy Hour 2-for-1', desc:'Any 2 cocktails for price of 1 · daily 18:00–20:00', price:'90 MAD'},
+      {img:'https://images.unsplash.com/photo-1551024601-bec78aea704b?w=400&q=80', name:'Evening Entry + 1 Cocktail', desc:'Rooftop access + welcome signature cocktail', price:'200 MAD'},
+      {img:'https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=400&q=80', name:'Wine & Cheese Sunset', desc:'Glass of wine + artisan cheese board · ocean view', price:'180 MAD'},
+      {img:'https://images.unsplash.com/photo-1527761939622-933c972a8a52?w=400&q=80', name:'Mocktail Lounge Set', desc:'2 premium mocktails + fruit platter · alcohol-free', price:'120 MAD'},
+      {img:'https://images.unsplash.com/photo-1559329007-40df8a9345d8?w=400&q=80', name:'Mezze & Cocktails for 2', desc:'3 cocktails + large shared mezze platter', price:'450 MAD'},
+      {img:'https://images.unsplash.com/photo-1528823872057-9c018a7a7553?w=400&q=80', name:'Birthday Rooftop Table', desc:'Reserved best-view table · cake + 6 drinks + flowers', price:'750 MAD'},
+      {img:'https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=400&q=80', name:'VIP Lounge Table (4 guests)', desc:'Reserved table · 4 cocktails + wine bottle · mezze', price:'900 MAD'},
+      {img:'https://images.unsplash.com/photo-1493676304819-0d7a8d026dcf?w=400&q=80', name:'DJ Friday Night Table', desc:'Prime DJ-view table · 6 drinks + finger food', price:'1,200 MAD'},
+      {img:'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=400&q=80', name:'Full Rooftop Buyout', desc:'Exclusive venue hire · min 30 guests · custom menu', price:'On request'},
+    ],
+    reviews:[
+      {nm:'Sofia C.',img:'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=60&q=80',s:5,d:'2 days ago',t:'The sunset from this rooftop is absolutely unreal. Creative cocktails and great staff.'},
+      {nm:'Ahmed T.',img:'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=60&q=80',s:4,d:'1 week ago',t:'Great vibes on Friday with the DJ. Pricey but the view makes it worth it.'}
+    ]
+  },
+  spa: {
+    img:'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=700&q=80',
+    badge:'🧖 Spa & Hammam', title:'Royal Hammam & Spa', loc:'📍 Rue Ibn Batouta, Old Medina',
+    rn:'4.8', rc:'(115 reviews)', from:'180 MAD', date:'Daily 09:00–20:00', venue:'Old Medina',
+    pills:[{l:'Hours',v:'09:00–20:00'},{l:'Style',v:'Traditional'},{l:'Duration',v:'60–180 min'},{l:'Booking',v:'Required'}],
+    desc:'Dakhla\'s finest traditional hammam blending ancient Moroccan bathing rituals with modern luxury. Using pure argan oil, kessa gloves, and black soap. Certified therapists, separate areas for men and women.',
+    gallery:[
+      'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&q=80',
+      'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=400&q=80',
+      'https://images.unsplash.com/photo-1520175480921-4edfa2983e0f?w=400&q=80',
+      'https://images.unsplash.com/photo-1552693673-1bf958298935?w=400&q=80'
+    ],
+    offers:[
+      {img:'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=400&q=80', name:'Classic Hammam', desc:'Steam + black soap wash + kessa scrub · 60 min', price:'180 MAD'},
+      {img:'https://images.unsplash.com/photo-1519823551278-64ac92734fb1?w=400&q=80', name:'Full Gommage Package', desc:'Hammam + full body scrub + argan oil wrap · 90 min', price:'280 MAD'},
+      {img:'https://images.unsplash.com/photo-1520175480921-4edfa2983e0f?w=400&q=80', name:'Argan Oil Massage', desc:'60-min deep tissue massage with pure argan oil', price:'250 MAD'},
+      {img:'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=400&q=80', name:'Moroccan Facial Treatment', desc:'Rose water + ghassoul clay mask + argan serum · 45 min', price:'200 MAD'},
+      {img:'https://images.unsplash.com/photo-1552693673-1bf958298935?w=400&q=80', name:'Hot Stone Therapy', desc:'60-min basalt stone massage · full back + shoulders', price:'290 MAD'},
+      {img:'https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=400&q=80', name:'Couple Spa Package', desc:'Hammam + scrub + couples massage + mint tea · 2h', price:'580 MAD'},
+      {img:'https://images.unsplash.com/photo-1556760544-74068565f05c?w=400&q=80', name:'Foot Reflexology', desc:'45-min foot pressure-point massage · stress relief', price:'160 MAD'},
+      {img:'https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=400&q=80', name:'Seaweed Body Wrap', desc:'Full body seaweed wrap + argan firming mask · 75 min', price:'350 MAD'},
+      {img:'https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=400&q=80', name:'Royal Full Day Spa', desc:'All 4 treatments + facial + lunch + tea · 4h journey', price:'850 MAD'},
+    ],
+    reviews:[
+      {nm:'Amina L.',img:'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=60&q=80',s:5,d:'2 days ago',t:'Absolutely divine. The argan oil massage left my skin glowing for days.'},
+      {nm:'Pierre D.',img:'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=60&q=80',s:5,d:'4 days ago',t:'Came with my wife for the couples package — highlight of our whole trip.'}
+    ]
+  },
+  kite: {
+    img:'https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=700&q=80',
+    badge:'🪁 Kite & Surf', title:'Dakhla Kite Festival 2026', loc:'📍 Dakhla Lagoon, South Spot',
+    rn:'4.9', rc:'(186 reviews)', from:'120 MAD', date:'MAR 15–18, 2026', venue:'Dakhla Lagoon',
+    pills:[{l:'Dates',v:'MAR 15–18'},{l:'Level',v:'All levels'},{l:'Wind',v:'25 knots'},{l:'Left',v:'42 spots'}],
+    desc:'The annual Dakhla International Kite Festival draws riders from 40+ countries to the world-famous flat-water lagoon. Four days of competition, freeride, beginner clinics, beach parties, and live music.',
+    gallery:[
+      'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=400&q=80',
+      'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80',
+      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80',
+      'https://images.unsplash.com/photo-1485745501741-62da0c00b761?w=400&q=80'
+    ],
+    offers:[
+      {img:'https://images.unsplash.com/photo-1559827291-72ee739d0d9a?w=400&q=80', name:'Festival Day Pass', desc:'1-day access · all areas + beach + spectator zones', price:'120 MAD'},
+      {img:'https://images.unsplash.com/photo-1502680390469-be75c86b636f?w=400&q=80', name:'Full Festival Pass (4 days)', desc:'All 4 days + welcome kit + festival lanyard', price:'250 MAD'},
+      {img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&q=80', name:'Beginner Kite Clinic (2h)', desc:'Private instructor + full gear rental + safety brief', price:'350 MAD'},
+      {img:'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=80', name:'Ocean Surf Lesson', desc:'2h surf lesson + longboard + wetsuit · all levels', price:'280 MAD'},
+      {img:'https://images.unsplash.com/photo-1485745501741-62da0c00b761?w=400&q=80', name:'Wing Foil Discovery', desc:'1h foiling intro + full equipment + instructor', price:'300 MAD'},
+      {img:'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=400&q=80', name:'Advanced Kite Rental (Full Day)', desc:'Premium kite + board + harness · 6h lagoon access', price:'400 MAD'},
+      {img:'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80', name:'Paddleboard Sunrise Tour', desc:'2h guided SUP tour of the lagoon at sunrise', price:'200 MAD'},
+      {img:'https://images.unsplash.com/photo-1530549387789-4c1017266635?w=400&q=80', name:'VIP Competitor Entry', desc:'Competition entry + VIP lounge + 3 meals/day', price:'600 MAD'},
+      {img:'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&q=80', name:'Action Photography Session', desc:'1h on-water shoot with pro photographer', price:'450 MAD'},
+    ],
+    reviews:[
+      {nm:'Carlos R.',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80',s:5,d:'1 year ago',t:'World class event. Perfect wind and great organisation. Dakhla is magical!'},
+      {nm:'Emma K.',img:'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=60&q=80',s:5,d:'1 year ago',t:'Did the beginner clinic and was kiting on my own by day 2. Incredible!'}
+    ]
+  },
+  music: {
+    img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=700&q=80',
+    badge:'🎶 Live Music', title:'Gnawa Heritage Night', loc:'📍 Place de la Nation, Medina',
+    rn:'4.9', rc:'(78 reviews)', from:'Free', date:'Every Friday 20:00', venue:'Place de la Nation',
+    pills:[{l:'Day',v:'Every Friday'},{l:'Time',v:'20:00–23:00'},{l:'Entry',v:'Free'},{l:'Style',v:'Traditional'}],
+    desc:'Every Friday, master Gnawa musicians perform in the heart of Dakhla\'s medina. This UNESCO-listed art form blends sub-Saharan rhythms with Moroccan spiritual traditions. A deeply moving cultural experience.',
+    gallery:[
+      'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&q=80',
+      'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80',
+      'https://images.unsplash.com/photo-1574434312-a5a86b5e0b3a?w=400&q=80',
+      'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80'
+    ],
+    offers:[
+      {img:'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80', name:'Free Entry — Standing', desc:'Open public access to the performance square', price:'Free'},
+      {img:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=400&q=80', name:'Reserved Front Cushion Seat', desc:'Front-row floor cushion + pot of Moroccan mint tea', price:'80 MAD'},
+      {img:'https://images.unsplash.com/photo-1471478331149-c72f17e33c73?w=400&q=80', name:'Cultural Immersion Package', desc:'Guided intro + front seats + tea ceremony + artisan tour', price:'150 MAD'},
+      {img:'https://images.unsplash.com/photo-1574434312-a5a86b5e0b3a?w=400&q=80', name:'Gnawa Instrument Workshop', desc:'1h hands-on guembri & krakebs lesson with a master', price:'200 MAD'},
+      {img:'https://images.unsplash.com/photo-1518834107812-67b0b7c58434?w=400&q=80', name:'Desert Night Show', desc:'Private Gnawa performance under the stars in the dunes', price:'400 MAD'},
+      {img:'https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=400&q=80', name:'Photography + Music Session', desc:'Front-row access + pro photographer for content', price:'300 MAD'},
+      {img:'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80', name:'Medina Music Walk Tour', desc:'2h guided tour with live music stops through medina', price:'120 MAD'},
+      {img:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=400&q=80', name:'Private Group Concert', desc:'Dedicated Gnawa session for your group · 1h · up to 20', price:'1,200 MAD'},
+    ],
+    reviews:[
+      {nm:'Marie F.',img:'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=60&q=80',s:5,d:'3 days ago',t:'An absolutely mesmerising experience. The Gnawa musicians transported us somewhere magical.'},
+      {nm:'Ali M.',img:'https://images.unsplash.com/photo-1463453091185-61582044d556?w=60&q=80',s:5,d:'1 week ago',t:'A cultural gem. Every traveller must experience Gnawa music live. Dakhla does it beautifully.'}
+    ]
+  },
+  shisha: {
+    img:'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=700&q=80',
+    badge:'🍢 Shisha Lounge', title:'Nargila Lounge Dakhla', loc:'📍 Boulevard Mohammed V, Centre',
+    rn:'4.5', rc:'(54 reviews)', from:'90 MAD', date:'Daily 18:00–02:00', venue:'Boulevard Mohammed V',
+    pills:[{l:'Opens',v:'18:00'},{l:'Style',v:'Oriental'},{l:'Age',v:'18+'},{l:'Capacity',v:'60 seats'}],
+    desc:'Dakhla\'s most atmospheric shisha lounge styled with rich Moroccan cushions, amber lighting, and hand-carved screens. Extensive fruit, herbal, and tobacco blends paired with cocktails and mezze.',
+    gallery:[
+      'https://images.unsplash.com/photo-1554475659-9b5b6d32e0a8?w=400&q=80',
+      'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80',
+      'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80',
+      'https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=400&q=80'
+    ],
+    offers:[
+      {img:'https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=400&q=80', name:'Single Shisha', desc:'1 hookah · choose from 25 fruit or herbal blends', price:'90 MAD'},
+      {img:'https://images.unsplash.com/photo-1554475659-9b5b6d32e0a8?w=400&q=80', name:'Premium Double Apple', desc:'Signature double apple + mint · our bestseller', price:'120 MAD'},
+      {img:'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=400&q=80', name:'Shisha + Drinks Pack', desc:'1 hookah + 2 fresh juices or cocktails', price:'180 MAD'},
+      {img:'https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=400&q=80', name:'Shisha + Moroccan Mezze', desc:'1 hookah + warm mezze platter · bread + dips', price:'220 MAD'},
+      {img:'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400&q=80', name:'Shisha Tasting Flight', desc:'Try 3 different flavour hookahs + soft drink', price:'280 MAD'},
+      {img:'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&q=80', name:'Couple Lounge Night', desc:'2 hookahs + 4 drinks + large mezze platter', price:'380 MAD'},
+      {img:'https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=400&q=80', name:'Group Table (4–6)', desc:'3 hookahs + 8 drinks + large sharing mezze board', price:'650 MAD'},
+      {img:'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&q=80', name:'After-Dinner Shisha Set', desc:'1 hookah + 2 Moroccan teas + sweets plate', price:'160 MAD'},
+      {img:'https://images.unsplash.com/photo-1519824145371-296894a0daa9?w=400&q=80', name:'VIP Private Cabana', desc:'Private booth · 2 hookahs · spirits bottle · host', price:'950 MAD'},
+    ],
+    reviews:[
+      {nm:'Tarik S.',img:'https://images.unsplash.com/photo-1519345182560-3f2917c472ef?w=60&q=80',s:4,d:'2 days ago',t:'Great atmosphere and the double apple is excellent. Perfect Friday evening!'},
+      {nm:'Ines R.',img:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&q=80',s:5,d:'5 days ago',t:'Love the oriental decor and the mezze platter was delicious.'}
+    ]
+  },
+  tours: {
+    img:'https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=700&q=80',
+    badge:'🐪 Desert Tours', title:'Sahara Desert Tours Dakhla', loc:'📍 Departure Hotel Dakhla Club',
+    rn:'4.8', rc:'(96 reviews)', from:'200 MAD', date:'Daily 08:00', venue:'Hotel Dakhla Club',
+    pills:[{l:'Duration',v:'2h–Full Day'},{l:'Departs',v:'08:00'},{l:'Group',v:'Max 12'},{l:'Included',v:'Drinks'}],
+    desc:'Experience the magical landscape where the lagoon meets the dunes. Expert guides take you through golden dunes, oasis pools, and Saharan wilderness. Camel rides, 4x4 safaris, and quad bikes available.',
+    gallery:[
+      'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&q=80',
+      'https://images.unsplash.com/photo-1518684079-3c830dcef090?w=400&q=80',
+      'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80',
+      'https://images.unsplash.com/photo-1504707748692-419802cf939d?w=400&q=80'
+    ],
+    offers:[
+      {img:'https://images.unsplash.com/photo-1509316785289-025f5b846b35?w=400&q=80', name:'Sunset Camel Ride', desc:'2h ride through dunes + lagoon + mint tea stop', price:'220 MAD'},
+      {img:'https://images.unsplash.com/photo-1518684079-3c830dcef090?w=400&q=80', name:'Quad Biking Adventure', desc:'2h guided quad bike through golden sand dunes', price:'300 MAD'},
+      {img:'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=400&q=80', name:'Lagoon Kayak + Dune Walk', desc:'Kayak on flat-water lagoon + dune hike + tea · 3h', price:'250 MAD'},
+      {img:'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=400&q=80', name:'Full Day 4x4 Safari', desc:'Lagoon + dunes + oasis + traditional BBQ lunch · 8h', price:'450 MAD'},
+      {img:'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=400&q=80', name:'Golden Hour Photo Tour', desc:'Guided dune shoot at sunset · pro tips + transport', price:'350 MAD'},
+      {img:'https://images.unsplash.com/photo-1504707748692-419802cf939d?w=400&q=80', name:'Overnight Desert Camp', desc:'Berber tent + dinner + campfire + breakfast + camel ride', price:'850 MAD'},
+      {img:'https://images.unsplash.com/photo-1516825926088-d2f73f0dab22?w=400&q=80', name:'Atlantic Fishing Trip', desc:'Half-day boat fishing + guide + lunch on boat · 4h', price:'300 MAD'},
+      {img:'https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?w=400&q=80', name:'Dakhla Lagoon Boat Tour', desc:'Scenic 2h boat tour of the lagoon + birdwatching', price:'200 MAD'},
+      {img:'https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=400&q=80', name:'Full Week Adventure Pack', desc:'7 days · camel + quad + camp + safari + fishing', price:'2,500 MAD'},
+    ],
+    reviews:[
+      {nm:'Marc L.',img:'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60&q=80',s:5,d:'3 days ago',t:'The overnight desert camp was absolutely magical. Stars everywhere, incredible food.'},
+      {nm:'Zineb K.',img:'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=60&q=80',s:5,d:'5 days ago',t:'Sunset camel ride was the best thing we did in Dakhla. The views are breathtaking.'}
+    ]
+  },
+  cooking: {
+    img:'https://images.unsplash.com/photo-1505935428423-73d5e79d7d89?w=700&q=80',
+    badge:'👨‍🍳 Cooking Class', title:'Dakhla Cooking School', loc:'📍 Riad Al Qods, Medina',
+    rn:'4.9', rc:'(61 reviews)', from:'200 MAD', date:'Daily · Book 24h ahead', venue:'Riad Al Qods',
+    pills:[{l:'Duration',v:'2–4 hours'},{l:'Group',v:'Max 8 pax'},{l:'Includes',v:'Meal + tea'},{l:'Level',v:'All levels'}],
+    desc:'Learn Moroccan cuisine secrets in a beautiful riad kitchen. From market to table — choosing spices, preparing doughs, mastering tagine technique. Every class ends with a full sit-down meal of what you\'ve cooked.',
+    gallery:[
+      'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=80',
+      'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=400&q=80',
+      'https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80',
+      'https://images.unsplash.com/photo-1574198047765-96b0f7b7b3bb?w=400&q=80'
+    ],
+    offers:[
+      {img:'https://images.unsplash.com/photo-1505935428423-73d5e79d7d89?w=400&q=80', name:'Chicken Tagine Class', desc:'Market spice walk + tagine from scratch + meal + tea · 3h', price:'350 MAD'},
+      {img:'https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=80', name:'Moroccan Brunch Class', desc:'Msemen + beghrir + harira + chebakia · Sat–Sun 09:00', price:'300 MAD'},
+      {img:'https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=400&q=80', name:'Seafood Chermoula Class', desc:'Whole fish + chermoula marinade + salads + couscous · 2.5h', price:'380 MAD'},
+      {img:'https://images.unsplash.com/photo-1547592180-85f173990554?w=400&q=80', name:'Pastilla & Couscous Masterclass', desc:'Master two Moroccan classics + family-style feast · 4h', price:'420 MAD'},
+      {img:'https://images.unsplash.com/photo-1567006117297-2a78d59a7c74?w=400&q=80', name:'Moroccan Sweets & Pastry', desc:'Chebakia + kaab el ghazal + sellou + mint tea · 2h', price:'250 MAD'},
+      {img:'https://images.unsplash.com/photo-1574198047765-96b0f7b7b3bb?w=400&q=80', name:'Harira & Bread Baking', desc:'Traditional harira soup + khobz bread from scratch · 2h', price:'200 MAD'},
+      {img:'https://images.unsplash.com/photo-1564671165093-20688ff1fffa?w=400&q=80', name:'Vegetarian Moroccan Feast', desc:'Zaalouk + taktouka + stuffed peppers + couscous · 3h', price:'320 MAD'},
+      {img:'https://images.unsplash.com/photo-1517093702881-87f7c5e3e290?w=400&q=80', name:'Kids Cooking Class', desc:'Child-friendly basics · pancakes + cookies · 2h · age 6+', price:'180 MAD'},
+      {img:'https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?w=400&q=80', name:'Private Chef Experience', desc:'Personalised class for 2 · any dish · champagne', price:'800 MAD'},
+    ],
+    reviews:[
+      {nm:'Sophie B.',img:'https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=60&q=80',s:5,d:'2 days ago',t:'The tagine class was wonderful. Chef Mohamed is passionate. Best meal of the whole trip.'},
+      {nm:'Mehdi A.',img:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80',s:5,d:'6 days ago',t:'Seafood class was hands-on, fun, and delicious. We now cook chermoula every week!'}
+    ]
+  }
+};
+
+let curD = null;
+
+function oD(key) {
+  const d = D[key];
+  if (!d) return;
+  curD = d;
+
+  // Hero
+  document.getElementById('dImg').src = d.img;
+  document.getElementById('dBadge').textContent = d.badge;
+  document.getElementById('dTitle').textContent = d.title;
+  document.getElementById('dLoc').textContent = d.loc;
+  document.getElementById('dRN').textContent = d.rn;
+  document.getElementById('dRC').textContent = d.rc;
+  document.getElementById('dFrom').textContent = d.from;
+
+  // Pills
+  document.getElementById('dPills').innerHTML = d.pills.map(p =>
+    `<div class="dp"><span>${p.l}</span><strong>${p.v}</strong></div>`
+  ).join('');
+
+  // Desc
+  document.getElementById('dDesc').textContent = d.desc;
+
+  // Gallery
+  const gl = document.getElementById('dGallery');
+  gl.innerHTML = '';
+  d.gallery.forEach(url => {
+    const div = document.createElement('div');
+    div.className = 'g-img';
+    const img = document.createElement('img');
+    img.src = url;
+    img.alt = '';
+    div.appendChild(img);
+    gl.appendChild(div);
+  });
+
+  // Offer cards — each with its own photo
+  const ofEl = document.getElementById('dOffers');
+  ofEl.innerHTML = '';
+  d.offers.forEach((o, i) => {
+    const card = document.createElement('div');
+    card.className = 'do-card';
+
+    const thumb = document.createElement('div');
+    thumb.className = 'do-thumb';
+    const img = document.createElement('img');
+    img.src = o.img;
+    img.alt = o.name;
+    thumb.appendChild(img);
+
+    const info = document.createElement('div');
+    info.className = 'do-info';
+    info.innerHTML = `<div class="do-name">${o.name}</div><div class="do-desc">${o.desc}</div><div class="do-price">${o.price}</div>`;
+
+    card.appendChild(thumb);
+    card.appendChild(info);
+    card.addEventListener('click', () => openBooking(i));
+    ofEl.appendChild(card);
+  });
+
+  // Reviews
+  document.getElementById('dReviews').innerHTML = d.reviews.map(r => `
+    <div class="rv-card">
+      <div class="rv-hdr">
+        <div class="rv-av"><img src="${r.img}" alt="${r.nm}"></div>
+        <div><div class="rv-name">${r.nm}</div><div class="rv-date">${r.d}</div></div>
+        <div class="rv-stars">${'⭐'.repeat(r.s)}</div>
+      </div>
+      <div class="rv-text">${r.t}</div>
+    </div>`).join('');
+
+  go('dt');
+}
+
+// ── BOOKING MODAL ──
+let mQty = 1, mSel = 0;
+
+function openBooking(idx) {
+  if (!curD) return;
+  mQty = 1; mSel = idx || 0;
+  document.getElementById('mImg').src = curD.img;
+  document.getElementById('mTtl').textContent = curD.title;
+  document.getElementById('mEy').textContent = curD.badge;
+  document.getElementById('qV').textContent = '1';
+  selPay(document.querySelector('.pm'), 'card');
+  buildOpts();
+  updateTotal();
+  document.getElementById('mbg').classList.add('on');
+}
+
+function buildOpts() {
+  const wrap = document.getElementById('mOpts');
+  wrap.innerHTML = '';
+  curD.offers.forEach((o, i) => {
+    const row = document.createElement('div');
+    row.className = 'to' + (i === mSel ? ' on' : '');
+
+    // Photo
+    const ph = document.createElement('div');
+    ph.className = 'to-ph';
+    const img = document.createElement('img');
+    img.src = o.img;
+    img.alt = o.name;
+    ph.appendChild(img);
+
+    // Info
+    const info = document.createElement('div');
+    info.className = 'to-info';
+    info.innerHTML = `<div class="to-nm">${o.name}</div><div class="to-ds">${o.desc}</div>`;
+
+    // Price
+    const pr = document.createElement('div');
+    pr.className = 'to-pr';
+    pr.textContent = o.price;
+
+    row.appendChild(ph);
+    row.appendChild(info);
+    row.appendChild(pr);
+
+    row.addEventListener('click', () => {
+      mSel = i;
+      document.querySelectorAll('.to').forEach(t => t.classList.remove('on'));
+      row.classList.add('on');
+      updateTotal();
+    });
+    wrap.appendChild(row);
+  });
+}
+
+function qC(d) { mQty = Math.max(1, Math.min(10, mQty + d)); document.getElementById('qV').textContent = mQty; updateTotal(); }
+
+function updateTotal() {
+  if (!curD) return;
+  const price = parseInt((curD.offers[mSel]?.price || '').replace(/[^0-9]/g, '')) || 0;
+  document.getElementById('tA').textContent = price > 0 ? (price * mQty) + ' MAD' : 'Free';
+}
+
+function selPay(el, method) {
+  document.querySelectorAll('.pm').forEach(m => m.classList.remove('on'));
+  if (el) el.classList.add('on');
+  document.getElementById('cForm').className = 'cf' + (method === 'card' ? ' sh' : '');
+}
+
+function confirmBook() {
+  document.getElementById('mbg').classList.remove('on');
+  setTimeout(buildTicket, 300);
+}
+
+// ── TICKET ──
+function buildTicket() {
+  const d = curD || D.club;
+  const offer = d.offers[mSel] || d.offers[0];
+  document.getElementById('tvImg').src = offer.img;
+  document.getElementById('tvName').textContent = offer.name;
+  const price = parseInt((offer.price || '').replace(/[^0-9]/g, '')) || 0;
+  const code = 'EVT-' + Math.random().toString(36).substring(2,5).toUpperCase() + '-' + Date.now().toString().slice(-5);
+  document.getElementById('bcNum').textContent = code;
+  document.getElementById('tvDets').innerHTML = `
+    <div class="tv-d"><div class="tv-dl">Date</div><div class="tv-dv">${d.date}</div></div>
+    <div class="tv-d"><div class="tv-dl">Venue</div><div class="tv-dv">${d.venue}</div></div>
+    <div class="tv-d"><div class="tv-dl">Guests</div><div class="tv-dv">${mQty} ${mQty===1?'person':'persons'}</div></div>
+    <div class="tv-d"><div class="tv-dl">Total Paid</div><div class="tv-dv" style="color:var(--acc)">${price>0?(price*mQty)+' MAD':'Free'}</div></div>`;
+  bldBarcode(); bldQR();
+  go('tv');
+}
+
+function shT(key) {
+  const d = D[key];
+  if (!d) return;
+  curD = d; mSel = 0; mQty = 2;
+  buildTicket();
+}
+
+function bldBarcode() {
+  const svg = document.getElementById('bcSvg'); svg.innerHTML = '';
+  for (let i=0; i<80; i++) {
+    const r = document.createElementNS('http://www.w3.org/2000/svg','rect');
+    r.setAttribute('x',(i*100/80)+'%'); r.setAttribute('y','0');
+    r.setAttribute('width',(100/80*.6)+'%'); r.setAttribute('height','100%');
+    r.setAttribute('fill',(i<2||i>78||Math.random()>.45)?'#111':'#fff');
+    svg.appendChild(r);
+  }
+}
+
+function bldQR() {
+  const g = document.getElementById('qrG'); g.innerHTML = '';
+  for (let r=0;r<10;r++) for (let c=0;c<10;c++) {
+    const tl=r<3&&c<3, tr=r<3&&c>6, bl=r>6&&c<3;
+    const d = document.createElement('div'); d.className='qr-c';
+    d.style.background = (tl||tr||bl||Math.random()>.45)?'#111':'#fff';
+    g.appendChild(d);
+  }
+}
+
+// ── REVIEWS ──
+let cStar = 4;
+function oRv() { document.getElementById('rvbg').classList.add('on'); if(curD)document.getElementById('rvSub').textContent=curD.title; sStar(4); }
+function sStar(n) { cStar=n; document.querySelectorAll('.sb-star').forEach((s,i)=>s.classList.toggle('on',i<n)); }
+function subRv() {
+  const txt = document.getElementById('rvTxt').value.trim();
+  if(!txt){alert('Please write a comment!');return;}
+  document.getElementById('rvbg').classList.remove('on');
+  document.getElementById('rvTxt').value = '';
+  if(curD){
+    const card=document.createElement('div');card.className='rv-card';
+    card.innerHTML=`<div class="rv-hdr"><div class="rv-av"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&q=80" alt=""></div><div><div class="rv-name">Yassine B.</div><div class="rv-date">Just now</div></div><div class="rv-stars">${'⭐'.repeat(cStar)}</div></div><div class="rv-text">${txt}</div>`;
+    document.getElementById('dReviews')?.prepend(card);
+  }
+  setTimeout(()=>alert('✅ Review published! Thank you.'),200);
+}
+
+// ── SEARCH ──
+function doSearch(q) {
+  const term = q.trim().toLowerCase();
+  document.querySelectorAll('.hc,.oc,.wc').forEach(c => {
+    const text = c.textContent.toLowerCase();
+    c.style.display = (!term || text.includes(term)) ? '' : 'none';
+  });
+}
+
+// ── PROFILE HELPERS ──
+function goSaved() {
+  sS('tk', document.querySelectorAll('.nb')[2]);
+  setTimeout(() => {
+    const tabs = document.querySelectorAll('.ttab');
+    tabs.forEach(t => t.classList.remove('on'));
+    tabs[2]?.classList.add('on');
+  }, 100);
+}
+
+function dlTicket() {
+  const name = document.getElementById('tvName')?.textContent || 'ticket';
+  alert('📥 Downloading ticket for:\n"' + name + '"\n\nIn a real app this would save a PDF to your device.');
+}
+
+function shareTicket() {
+  const name = document.getElementById('tvName')?.textContent || 'event';
+  if (navigator.share) {
+    navigator.share({ title: 'My Eventa ticket', text: 'Check out ' + name + ' on Eventa Dakhla!' });
+  } else {
+    const code = document.getElementById('bcNum')?.textContent || '';
+    navigator.clipboard?.writeText('eventa.dakhla/' + code).then(() => alert('🔗 Link copied to clipboard!')).catch(() => alert('📤 Share: eventa.dakhla/' + code));
+  }
+}
+
+// ── DASHBOARD MODAL ──
+function oDash() {
+  document.getElementById('dashBg').classList.add('on');
+}
+
+// ── CREATE EVENT MODAL ──
+function oCreate() {
+  document.getElementById('createBg').classList.add('on');
+}
+</script>
+
+<!-- DASHBOARD MODAL -->
+<div class="mb" id="dashBg" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="bk-sheet" style="background:#1a1a1a;color:#fff">
+    <div class="bk-hdl" style="background:rgba(255,255,255,.15)"></div>
+    <div class="bk-inn">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;margin-bottom:4px">Organiser Dashboard</div>
+      <div style="font-size:.7rem;color:#888;margin-bottom:16px">Your performance this month</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:16px">
+        <div style="background:#222;border:1px solid #333;border-radius:13px;padding:13px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--acc)">142</div>
+          <div style="font-size:.65rem;color:#888;margin-top:2px">Tickets Sold</div>
+        </div>
+        <div style="background:#222;border:1px solid #333;border-radius:13px;padding:13px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#7d7">18,400</div>
+          <div style="font-size:.65rem;color:#888;margin-top:2px">Revenue (MAD)</div>
+        </div>
+        <div style="background:#222;border:1px solid #333;border-radius:13px;padding:13px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#88f">4.8★</div>
+          <div style="font-size:.65rem;color:#888;margin-top:2px">Avg Rating</div>
+        </div>
+        <div style="background:#222;border:1px solid #333;border-radius:13px;padding:13px">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:#fa0">3</div>
+          <div style="font-size:.65rem;color:#888;margin-top:2px">Active Events</div>
+        </div>
+      </div>
+      <div style="font-size:.65rem;font-weight:600;color:#666;letter-spacing:.12em;text-transform:uppercase;margin-bottom:9px">Active Listings</div>
+      <div style="background:#222;border:1px solid #333;border-radius:11px;padding:11px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-size:.83rem;font-weight:600">Dakhla Beach Club — VIP Night</div><div style="font-size:.61rem;color:#888;margin-top:2px">Tonight · 38 tickets sold</div></div>
+        <div style="font-size:.72rem;background:rgba(125,220,125,.15);color:#7d7;padding:3px 9px;border-radius:20px">Live</div>
+      </div>
+      <div style="background:#222;border:1px solid #333;border-radius:11px;padding:11px 14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-size:.83rem;font-weight:600">Kite Festival 2026</div><div style="font-size:.61rem;color:#888;margin-top:2px">Mar 15–18 · 42 spots left</div></div>
+        <div style="font-size:.72rem;background:rgba(255,107,53,.15);color:var(--acc);padding:3px 9px;border-radius:20px">Upcoming</div>
+      </div>
+      <div style="background:#222;border:1px solid #333;border-radius:11px;padding:11px 14px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center">
+        <div><div style="font-size:.83rem;font-weight:600">Grand Iftar Buffet</div><div style="font-size:.61rem;color:#888;margin-top:2px">Daily · 62 tickets this week</div></div>
+        <div style="font-size:.72rem;background:rgba(255,107,53,.15);color:var(--acc);padding:3px 9px;border-radius:20px">Active</div>
+      </div>
+      <button onclick="document.getElementById('dashBg').classList.remove('on');oCreate()" style="width:100%;background:var(--acc);color:#fff;border:none;padding:13px;border-radius:13px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer">+ Create New Event</button>
+      <button onclick="document.getElementById('dashBg').classList.remove('on')" style="width:100%;background:transparent;color:#888;border:none;padding:10px;font-family:'DM Sans',sans-serif;font-size:.82rem;cursor:pointer;margin-top:4px">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- CREATE EVENT MODAL -->
+<div class="mb" id="createBg" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="bk-sheet">
+    <div class="bk-hdl"></div>
+    <div class="bk-inn">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--dark);margin-bottom:3px">Create Event / Offer</div>
+      <div style="font-size:.7rem;color:#888;margin-bottom:16px">List your event on Eventa Dakhla</div>
+      <div style="font-size:.63rem;font-weight:600;color:#777;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px">Event Title</div>
+      <input class="ci" type="text" placeholder="e.g. Friday Night Beach Party" style="margin-bottom:10px">
+      <div style="font-size:.63rem;font-weight:600;color:#777;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px">Category</div>
+      <select class="ci" style="margin-bottom:10px;color:#333">
+        <option>🎉 Night Club</option><option>🍽️ Restaurant</option><option>🥂 Rooftop Bar</option>
+        <option>☕ Coffee Shop</option><option>🌙 Iftar Ramadan</option><option>🧖 Spa & Hammam</option>
+        <option>🪁 Kite & Surf</option><option>🎶 Live Music</option><option>🍢 Shisha Lounge</option>
+        <option>🐪 Desert Tour</option><option>👨‍🍳 Cooking Class</option>
+      </select>
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <div style="flex:1">
+          <div style="font-size:.63rem;font-weight:600;color:#777;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px">Date</div>
+          <input class="ci" type="date" style="margin-bottom:0">
+        </div>
+        <div style="flex:1">
+          <div style="font-size:.63rem;font-weight:600;color:#777;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px">Price (MAD)</div>
+          <input class="ci" type="number" placeholder="150" style="margin-bottom:0">
+        </div>
+      </div>
+      <div style="font-size:.63rem;font-weight:600;color:#777;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px">Description</div>
+      <textarea class="ci" rows="3" placeholder="Describe your event..." style="resize:none;margin-bottom:10px;height:72px"></textarea>
+      <div style="font-size:.63rem;font-weight:600;color:#777;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px">Venue Address</div>
+      <input class="ci" type="text" placeholder="e.g. Lagoon Side, Route de la Plage" style="margin-bottom:14px">
+      <button onclick="submitCreate()" style="width:100%;background:var(--acc);color:#fff;border:none;padding:13px;border-radius:13px;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:600;cursor:pointer">Publish Event →</button>
+      <button onclick="document.getElementById('createBg').classList.remove('on')" style="width:100%;background:transparent;color:#888;border:none;padding:10px;font-family:'DM Sans',sans-serif;font-size:.82rem;cursor:pointer;margin-top:2px">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function submitCreate(){
+  document.getElementById("createBg").classList.remove("on");
+  setTimeout(()=>alert("✅ Your event has been submitted for review!\nIt will be live on Eventa within 24 hours."),200);
+}
+</script>
+</body>
+</html>
